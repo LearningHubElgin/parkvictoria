@@ -3,7 +3,14 @@ import { ArrowLeft } from 'lucide-react';
 import { HOTEL_BRAND } from '../data/hotelData';
 import { GoldenFriezeBorder, GoldenSectionFrame, RoyalFiligreeRule } from './RoyalOrnament';
 
-export default function PageBanner({ eyebrow, title, emphasis, subtitle, onNavigateHome }) {
+export default function PageBanner({
+  eyebrow,
+  title,
+  emphasis,
+  subtitle,
+  onNavigateHome,
+  hideBottomFrieze = false,
+}) {
   return (
     <section className="page-banner dark-framed-section">
       <GoldenSectionFrame />
@@ -31,7 +38,7 @@ export default function PageBanner({ eyebrow, title, emphasis, subtitle, onNavig
 
         {subtitle && <p className="page-banner__subtitle">{subtitle}</p>}
       </div>
-      <GoldenFriezeBorder />
+      {!hideBottomFrieze && <GoldenFriezeBorder />}
     </section>
   );
 }

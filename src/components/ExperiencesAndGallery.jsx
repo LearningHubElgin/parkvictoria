@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { HOTEL_MEDIA } from '../config/hotelMedia';
 import { EXPERIENCES_LEDGER, GALLERY_ITEMS } from '../data/hotelData';
 import { GoldenFriezeBorder, GoldenSectionFrame } from './RoyalOrnament';
 
@@ -56,6 +57,36 @@ export default function ExperiencesAndGallery({ onOpenConcierge }) {
                 <p className="experience-card__desc">{item.description}</p>
               </article>
             ))}
+          </div>
+
+          <div className="banquet-showcase">
+            <figure className="banquet-card">
+              <div className="media-frame media-frame--interactive banquet-card__frame">
+                <img
+                  src={HOTEL_MEDIA.banquetBallroom.src}
+                  alt={HOTEL_MEDIA.banquetBallroom.alt}
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="banquet-card__caption">
+                <span>GRAND BANQUET BALLROOM</span>
+                <span>ROUND-TABLE CELEBRATIONS &amp; RECEPTIONS</span>
+              </figcaption>
+            </figure>
+
+            <figure className="banquet-card">
+              <div className="media-frame media-frame--interactive banquet-card__frame">
+                <img
+                  src={HOTEL_MEDIA.conferenceLive.src}
+                  alt={HOTEL_MEDIA.conferenceLive.alt}
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="banquet-card__caption">
+                <span>CONFERENCE &amp; SEMINAR HALL</span>
+                <span>STAGE AUDIOVISUALS &amp; CORPORATE SUMMITS</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

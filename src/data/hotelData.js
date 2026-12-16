@@ -1,4 +1,5 @@
 import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
+import { HOTEL_MEDIA } from '../config/hotelMedia';
 
 export const HOTEL_BRAND = {
   name: 'Hotel Park Victoria',
@@ -26,15 +27,15 @@ export const NAV_PAGES = [
   { id: 'architecture', label: 'Architecture', path: '/architecture' },
   { id: 'suites', label: 'Suites', path: '/suites' },
   { id: 'culinary', label: 'Culinary', path: '/culinary' },
-  { id: 'thermal', label: 'Thermal Baths', path: '/thermal' },
   { id: 'gallery', label: 'Gallery', path: '/gallery' },
+  { id: 'contact', label: 'Contact', path: '/contact' },
 ];
 
 export const ESTATE_FACTS = [
   { label: 'Private Residences', value: '42', detail: 'Suites & Garden Pavilions' },
   { label: 'Walled Grounds', value: '4.2', detail: 'Acres in Historic Esplanade' },
   { label: 'Heritage Wing', value: '1928', detail: 'Restored Colonial Limestone' },
-  { label: 'Thermal Springs', value: '38°C', detail: 'Subterranean Basalt Mineral Pool' },
+  { label: 'Grand Ballroom', value: '160', detail: 'Banquet & Conference Seating' },
 ];
 
 export const ARCHITECTURE_PILLARS = [
@@ -94,26 +95,26 @@ export const SUITES_DATA = [
       'Direct private terrace with cool limestone paving',
       'Hand-knotted dhurrie rugs and bespoke saddle-leather seating',
       'Private Darjeeling first-flush tea & botanical pantry',
-      'Complimentary evening access to the Thermal Sanctuary',
+      'Priority evening dining table at L’Orangerie',
     ],
   },
   {
-    id: 'limestone-atelier-suite',
-    name: 'Limestone Atelier Suite',
+    id: 'esplanade-deluxe-room',
+    name: 'Esplanade Deluxe Room',
     wing: 'Atelier Suites',
-    sizeSqM: 88,
-    sizeSqFt: '945 sq ft',
-    view: 'East Courtyard Reflecting Pool',
-    bedding: 'King Platform Bed in Raw Silk',
-    rate: 13800,
-    image: TEMP_MEDIA_ASSETS.lobbyAtrium,
+    sizeSqM: 42,
+    sizeSqFt: '450 sq ft',
+    view: 'Quiet Heritage Wing & Gold Damask Salon',
+    bedding: 'Carved Timber King Bed & Bistro Table',
+    rate: 6800,
+    image: HOTEL_MEDIA.deluxeRoom,
     summary:
-      'Proportioned with 4.2-meter ceilings, tall heritage casement windows, and a sculptural writing desk facing the morning reflection pool.',
+      'Appointed with a solid carved timber king bed, crisp white linens, gold-damask feature wall, blackout drapes, and a private two-seat dining & work corner.',
     features: [
-      'Acoustic-insulated tall windows overlooking the colonnade',
-      'Separate dressing gallery in dark fumed teak',
-      'Aged brass fixtures and sandalwood-vetiver bath apothecary',
-      'Morning breakfast served in-suite or at L’Orangerie',
+      'Hand-carved timber queen/king frame with fresh cotton linens',
+      'Dedicated two-seat bistro dining & laptop table',
+      'Gold floral damask accent wall and warm bedside sconce',
+      '24-hour room service and high-speed wireless connectivity',
     ],
   },
   {
@@ -278,44 +279,56 @@ export const EXPERIENCES_LEDGER = [
 export const GALLERY_ITEMS = [
   {
     id: 'gal-1',
-    media: TEMP_MEDIA_ASSETS.heroFacade,
-    caption: '01 / West Colonnade & Reflecting Pool at Dusk',
-    category: 'Architecture',
+    media: HOTEL_MEDIA.receptionLounge,
+    caption: '01 / Main Reception Desk & Park Victoria Crest Wall',
+    category: 'Reception',
   },
   {
     id: 'gal-2',
-    media: TEMP_MEDIA_ASSETS.lobbyAtrium,
-    caption: '02 / The Limestone Reception Monolith & Library',
-    category: 'Interiors',
+    media: HOTEL_MEDIA.deluxeRoom,
+    caption: '02 / Esplanade Deluxe Room — Timber & Gold Damask',
+    category: 'Rooms',
   },
   {
     id: 'gal-3',
-    media: TEMP_MEDIA_ASSETS.suitePenthouse,
-    caption: '03 / The Conservatory Penthouse — Golden Hour',
-    category: 'Residences',
+    media: HOTEL_MEDIA.banquetBallroom,
+    caption: '03 / Grand Banquet & Celebration Ballroom',
+    category: 'Events',
   },
   {
     id: 'gal-4',
-    media: TEMP_MEDIA_ASSETS.suiteGarden,
-    caption: '04 / Ground-Floor Walled Garden Pavilion',
-    category: 'Residences',
+    media: HOTEL_MEDIA.culinaryHandi,
+    caption: '04 / Signature Handi Curry, Tandoor & Butter Naan',
+    category: 'Dining',
   },
   {
     id: 'gal-5',
-    media: TEMP_MEDIA_ASSETS.diningRoom,
-    caption: '05 / L’Orangerie Candlelit Evening Service',
-    category: 'Culinary',
+    media: HOTEL_MEDIA.guestCorridor,
+    caption: '05 / Private Guest Wing Corridor',
+    category: 'Interiors',
   },
   {
     id: 'gal-6',
-    media: TEMP_MEDIA_ASSETS.spaBath,
-    caption: '06 / Subterranean Basalt Thermal Sanctuary',
-    category: 'Wellness',
+    media: HOTEL_MEDIA.conferenceLive,
+    caption: '06 / Corporate Seminars & Live Conventions',
+    category: 'Conferences',
+  },
+  {
+    id: 'gal-7',
+    media: HOTEL_MEDIA.diningThali,
+    caption: '07 / Traditional Homestyle Thali Service',
+    category: 'Dining',
+  },
+  {
+    id: 'gal-8',
+    media: TEMP_MEDIA_ASSETS.heroFacade,
+    caption: '08 / Evening Courtyard Colonnade Study',
+    category: 'Architecture',
   },
 ];
 
 export const BOOKING_ENHANCEMENTS = [
   { id: 'chauffeur', label: 'Private Chauffeur Airport Transfer (CCU)', price: 3200 },
   { id: 'tasting', label: 'L’Orangerie Seven-Course Tasting for Two', price: 7800 },
-  { id: 'nocturnal-spa', label: 'Private Nocturnal Bathhouse Reservation', price: 14500 },
+  { id: 'early-checkout', label: 'Early Check-In & Late Departure Privilege', price: 2500 },
 ];

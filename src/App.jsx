@@ -5,8 +5,8 @@ import PageBanner from './components/PageBanner';
 import ManifestoSection from './components/ManifestoSection';
 import SuitesSection from './components/SuitesSection';
 import CulinarySection from './components/CulinarySection';
-import ThermalSection from './components/ThermalSection';
 import ExperiencesAndGallery from './components/ExperiencesAndGallery';
+import ContactSection from './components/ContactSection';
 import LocationSection from './components/LocationSection';
 import Footer from './components/Footer';
 import SuiteModal from './components/SuiteModal';
@@ -124,23 +124,9 @@ export default function App() {
               emphasis="The Walnut Bar"
               subtitle="Candlelit seasonal tastings, Bengal coastal harvests, and rare cellar pours."
               onNavigateHome={() => navigateTo('home')}
+              hideBottomFrieze
             />
             <CulinarySection onOpenBooking={openBooking} />
-            <LocationSection onOpenBooking={openBooking} />
-          </>
-        );
-
-      case 'thermal':
-        return (
-          <>
-            <PageBanner
-              eyebrow="04 · Subterranean Sanctuary"
-              title="Thermal Baths &"
-              emphasis="Restoration"
-              subtitle="Carved basalt mineral pools, Himalayan cedar steam, and nocturnal private immersion."
-              onNavigateHome={() => navigateTo('home')}
-            />
-            <ThermalSection onOpenBooking={openBooking} />
             <LocationSection onOpenBooking={openBooking} />
           </>
         );
@@ -149,13 +135,31 @@ export default function App() {
         return (
           <>
             <PageBanner
-              eyebrow="05 · Monograph & Calendar"
+              eyebrow="04 · Monograph & Calendar"
               title="Visual"
               emphasis="Archive"
-              subtitle="Architectural studies in limestone, candlelit dining, and seasonal estate gatherings."
+              subtitle="Architectural studies in limestone, banquet celebrations, and seasonal estate gatherings."
               onNavigateHome={() => navigateTo('home')}
+              hideBottomFrieze
             />
             <ExperiencesAndGallery onOpenConcierge={() => openBooking()} />
+            <LocationSection onOpenBooking={openBooking} />
+          </>
+        );
+
+      case 'contact':
+        return (
+          <>
+            <PageBanner
+              eyebrow="05 · Concierge & Reservations"
+              title="Contact &"
+              emphasis="Arrival"
+              subtitle="Reach our 24-hour Esplanade house desk for room stays, banquet bookings, and airport transfers."
+              onNavigateHome={() => navigateTo('home')}
+            />
+            <div className="cream-atelier-band">
+              <ContactSection onOpenBooking={openBooking} />
+            </div>
             <LocationSection onOpenBooking={openBooking} />
           </>
         );
@@ -178,7 +182,6 @@ export default function App() {
               />
             </div>
             <CulinarySection onOpenBooking={openBooking} />
-            <ThermalSection onOpenBooking={openBooking} />
             <ExperiencesAndGallery onOpenConcierge={() => openBooking()} />
             <LocationSection onOpenBooking={openBooking} />
           </>

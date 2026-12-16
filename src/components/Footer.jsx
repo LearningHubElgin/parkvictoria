@@ -32,8 +32,8 @@ export default function Footer({ onNavigate, onOpenBooking }) {
               <BrandLogo size="footer" />
             </div>
             <p className="footer-brand-col__desc">
-              A quiet limestone sanctuary in Esplanade, Kolkata — <em>{HOTEL_BRAND.motto}</em>.
-              Private residences, seasonal hearth dining, and subterranean thermal baths.
+              A quiet sanctuary in Esplanade, Kolkata — <em>{HOTEL_BRAND.motto}</em>. Private
+              residences, heritage Indian &amp; continental dining, and grand banquet salons.
             </p>
             <button type="button" className="btn btn--brass" onClick={() => onOpenBooking()}>
               Begin a Reservation

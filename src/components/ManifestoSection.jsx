@@ -1,5 +1,5 @@
 import React from 'react';
-import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
+import { HOTEL_MEDIA } from '../config/hotelMedia';
 import { ARCHITECTURE_PILLARS, ESTATE_FACTS } from '../data/hotelData';
 import { RoyalFiligreeRule } from './RoyalOrnament';
 
@@ -29,8 +29,8 @@ export default function ManifestoSection({ showPillars = false }) {
 
             <p className="manifesto-copy__body">
               Each corridor is calibrated to hush Esplanade’s urban pulse, guiding guests from the
-              sunlit double-height reception monolith toward forty-two private chambers, a
-              subterranean basalt bathhouse, and our candlelit evening dining room.
+              sunlit reception desk toward private guest chambers, our grand celebration ballroom,
+              and candlelit evening dining.
             </p>
 
             <div className="estate-ledger" aria-label="Estate Specifications">
@@ -48,14 +48,14 @@ export default function ManifestoSection({ showPillars = false }) {
             <figure className="manifesto-visual__figure">
               <div className="media-frame media-frame--interactive manifesto-visual__frame">
                 <img
-                  src={TEMP_MEDIA_ASSETS.lobbyAtrium.src}
-                  alt={TEMP_MEDIA_ASSETS.lobbyAtrium.alt}
+                  src={HOTEL_MEDIA.receptionLounge.src}
+                  alt={HOTEL_MEDIA.receptionLounge.alt}
                   loading="lazy"
                 />
               </div>
               <figcaption className="manifesto-visual__caption">
-                <span>FIG. 01 — MAIN RECEPTION MONOLITH &amp; TEAK LIBRARY</span>
-                <span>NATURAL DAYLIGHT · NORTH WING</span>
+                <span>FIG. 01 — MAIN RECEPTION DESK &amp; PARK VICTORIA CREST WALL</span>
+                <span>ESPLANADE · KOLKATA</span>
               </figcaption>
             </figure>
           </div>

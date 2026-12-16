@@ -487,7 +487,7 @@
 }
 
 .manifesto-visual__frame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
 }
 
 .manifesto-visual__caption {
@@ -845,6 +845,32 @@
   margin-top: 0.9rem;
 }
 
+.culinary-dishes-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+
+.culinary-dish-card {
+  background-color: rgba(19, 23, 26, 0.94);
+  border: 1px solid var(--border-dark-strong);
+  outline: 1px solid rgba(223, 191, 120, 0.18);
+  outline-offset: -4px;
+  padding: 0.6rem;
+}
+
+.culinary-dish-card__frame {
+  aspect-ratio: 4 / 3;
+}
+
+.culinary-dish-card__caption {
+  padding-top: 0.55rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  color: var(--brass-light);
+}
+
 .culinary-ledger__title {
   font-size: clamp(2.1rem, 3.6vw, 3.25rem);
   margin: 1rem 0 2rem;
@@ -1048,13 +1074,13 @@
   color: var(--ink-ivory-muted);
 }
 
-/* 8. SECTION 05 & 06: EXPERIENCES (CROWN DAMASK + GOLD FRAME) & VISUAL MONOGRAPH (CREAM)
+/* 8. SECTION 05 & 06: EXPERIENCES (FOREST EMERALD + GOLD FRAME) & VISUAL MONOGRAPH (CREAM)
    -------------------------------------------------------------------------- */
 .experiences-section {
   position: relative;
   overflow: hidden;
   padding: calc(var(--section-pad) + 1.5rem) 0 var(--section-pad);
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-moss);
   color: var(--ink-ivory);
 }
 
@@ -1066,13 +1092,13 @@
   pointer-events: none;
   background-image:
     linear-gradient(180deg,
-      rgba(19, 23, 26, 0.8) 0%,
-      rgba(19, 23, 26, 0.66) 50%,
-      rgba(19, 23, 26, 0.82) 100%),
-    url('/brand/bg-crown-damask.jpg');
+      rgba(20, 31, 24, 0.62) 0%,
+      rgba(24, 36, 29, 0.45) 50%,
+      rgba(20, 31, 24, 0.66) 100%),
+    url('/brand/bg-thermal-emerald.jpg');
   background-repeat: no-repeat, repeat;
-  background-position: center center, center top;
-  background-size: 100% 100%, 440px auto;
+  background-position: center center, center center;
+  background-size: 100% 100%, 520px auto;
 }
 
 .section-header--dark {
@@ -1113,6 +1139,40 @@
 .experience-card__desc {
   font-size: 0.92rem;
   color: var(--ink-secondary);
+}
+
+.banquet-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.banquet-card {
+  background-color: rgba(19, 23, 26, 0.94);
+  border: 1px solid var(--border-dark-strong);
+  outline: 1px solid rgba(223, 191, 120, 0.24);
+  outline-offset: -5px;
+  padding: 0.85rem;
+}
+
+.banquet-card__frame {
+  aspect-ratio: 4 / 3;
+}
+
+.banquet-card__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: var(--brass-light);
+}
+
+.banquet-card__caption span:last-child {
+  color: var(--ink-ivory-muted);
 }
 
 .gallery-section {
@@ -1250,7 +1310,7 @@
 .lightbox__image-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .lightbox__nav {
@@ -1904,6 +1964,112 @@
   color: var(--ink-ivory-muted);
 }
 
+/* CONTACT PAGE SECTION (CONTINUOUS CREAM BAND)
+   -------------------------------------------------------------------------- */
+.contact-section {
+  position: relative;
+  z-index: 2;
+  padding: var(--section-pad) 0;
+  background: transparent;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.contact-details__heading {
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  margin: 1rem 0 1rem;
+}
+
+.contact-details__lead {
+  color: var(--ink-secondary);
+  margin-bottom: 2rem;
+}
+
+.contact-ledger {
+  border-top: 1px solid var(--border-light-strong);
+  margin-bottom: 2rem;
+}
+
+.contact-ledger__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.contact-ledger__icon {
+  color: var(--brass-dark);
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.contact-ledger__label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+  margin-bottom: 0.2rem;
+}
+
+.contact-ledger__val {
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.contact-ledger__link:hover {
+  color: var(--brass-dark);
+}
+
+.contact-details__actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.contact-form-card {
+  background-color: var(--bg-limestone-card);
+  border: 1px solid var(--border-light-strong);
+  outline: 1px solid rgba(184, 142, 68, 0.26);
+  outline-offset: -6px;
+  padding: 2.35rem;
+}
+
+.contact-form-card__title {
+  font-size: 2rem;
+  margin: 0.8rem 0 1.65rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-confirmed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.contact-confirmed__copy {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.contact-confirmed__btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
 /* 11. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
 @media (max-width: 1080px) {
@@ -1923,6 +2089,7 @@
   .manifesto-grid,
   .culinary-grid,
   .thermal-grid,
+  .contact-grid,
   .location-grid,
   .suite-modal {
     grid-template-columns: 1fr;
@@ -1946,6 +2113,7 @@
 
   .suites-grid,
   .experiences-grid,
+  .banquet-showcase,
   .architecture-pillars,
   .gallery-grid {
     grid-template-columns: 1fr;

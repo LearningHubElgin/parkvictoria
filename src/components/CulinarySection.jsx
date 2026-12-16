@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
+import { HOTEL_MEDIA } from '../config/hotelMedia';
 import { CULINARY_MENUS } from '../data/hotelData';
 import { GoldenFriezeBorder, GoldenSectionFrame, RoyalFiligreeRule } from './RoyalOrnament';
 
@@ -31,12 +32,39 @@ export default function CulinarySection({ onOpenBooking }) {
             <div className="culinary-visual__plate">
               <span className="eyebrow eyebrow--ivory">
                 <span className="eyebrow-rule" />
-                L’Orangerie &amp; The Walnut Bar
+                L’Orangerie &amp; Heritage Kitchen
               </span>
               <p className="culinary-visual__quote">
-                “Open-hearth cooking anchored in British coastal harvests, poured alongside
-                low-intervention European cellars.”
+                “Slow-simmered Indian handi curries, tandoor flatbreads, and coastal Bengal harvests
+                paired with curated cellar pours.”
               </p>
+            </div>
+
+            <div className="culinary-dishes-row">
+              <figure className="culinary-dish-card">
+                <div className="media-frame media-frame--interactive culinary-dish-card__frame">
+                  <img
+                    src={HOTEL_MEDIA.culinaryHandi.src}
+                    alt={HOTEL_MEDIA.culinaryHandi.alt}
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="culinary-dish-card__caption">
+                  SIGNATURE HANDI &amp; BUTTER NAAN
+                </figcaption>
+              </figure>
+              <figure className="culinary-dish-card">
+                <div className="media-frame media-frame--interactive culinary-dish-card__frame">
+                  <img
+                    src={HOTEL_MEDIA.diningThali.src}
+                    alt={HOTEL_MEDIA.diningThali.alt}
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="culinary-dish-card__caption">
+                  TRADITIONAL KOLKATA THALI SERVICE
+                </figcaption>
+              </figure>
             </div>
           </div>
 
