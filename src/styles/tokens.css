@@ -1,0 +1,49 @@
+/* ==========================================================================
+   THE PARK HOTEL — ARCHITECTURAL DESIGN TOKENS
+   Strict 90-degree geometry (--radius-none: 0px) and rich editorial palette.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-alabaster: #f4f0e8;
+  --bg-travertine: #eae3d5;
+  --bg-limestone-card: #f8f5ef;
+  --bg-obsidian: #141210;
+  --bg-espresso: #1c1916;
+  --bg-moss: #1f2b22;
+
+  /* Ink & Typography */
+  --ink-primary: #161412;
+  --ink-secondary: #4a443c;
+  --ink-muted: #766e62;
+  --ink-ivory: #f4f0e8;
+  --ink-ivory-muted: #b5aca0;
+
+  /* Precious Metals & Heritage Accents */
+  --brass: #967547;
+  --brass-light: #b59260;
+  --brass-dark: #745831;
+
+  /* Architectural Hairline Borders */
+  --border-light: rgba(22, 20, 18, 0.14);
+  --border-light-strong: rgba(22, 20, 18, 0.28);
+  --border-dark: rgba(244, 240, 232, 0.16);
+  --border-dark-strong: rgba(244, 240, 232, 0.34);
+
+  /* Typography Stacks */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Strict 90-Degree Corners Everywhere */
+  --radius: 0px;
+
+  /* Spacing & Layout */
+  --container-max: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-pad: clamp(4.5rem, 8vw, 8.5rem);
+
+  /* Transitions */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 380ms;
+  --duration-slow: 750ms;
+}
