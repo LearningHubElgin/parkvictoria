@@ -1,0 +1,113 @@
+import React, { useState } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
+import { HOTEL_BRAND } from '../data/hotelData';
+
+export default function Footer({ onOpenBooking }) {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleNewsletter = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand-col">
+            <div className="footer-monogram">{HOTEL_BRAND.monogram}</div>
+            <h2 className="display-heading footer-brand-col__title">{HOTEL_BRAND.name}</h2>
+            <p className="footer-brand-col__desc">
+              A quiet limestone sanctuary in Regent Quarter. Private residences, seasonal hearth
+              dining, and subterranean thermal baths.
+            </p>
+            <button type="button" className="btn btn--brass" onClick={() => onOpenBooking()}>
+              Begin a Reservation
+            </button>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="footer-col__heading">The Estate</h3>
+            <ul className="footer-links">
+              <li>
+                <a href="#architecture">1928 Architecture</a>
+              </li>
+              <li>
+                <a href="#suites">Suites &amp; Pavilions</a>
+              </li>
+              <li>
+                <a href="#culinary">L’Orangerie Dining</a>
+              </li>
+              <li>
+                <a href="#thermal">Thermal Sanctuary</a>
+              </li>
+              <li>
+                <a href="#gallery">Visual Monograph</a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="footer-col__heading">Concierge &amp; Arrival</h3>
+            <div className="footer-contact">
+              <p>
+                {HOTEL_BRAND.location}
+                <br />
+                {HOTEL_BRAND.city}
+              </p>
+              <p>{HOTEL_BRAND.coordinates}</p>
+              <p>
+                <a href={`tel:${HOTEL_BRAND.phone.replace(/\s+/g, '')}`}>{HOTEL_BRAND.phone}</a>
+                <br />
+                <a href={`mailto:${HOTEL_BRAND.email}`}>{HOTEL_BRAND.email}</a>
+              </p>
+            </div>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="footer-col__heading">Seasonal Dispatches</h3>
+            <p className="footer-newsletter__copy">
+              Receive quarterly notes on cellar releases, private concerts, and walled-garden
+              seasons.
+            </p>
+            {subscribed ? (
+              <div className="footer-newsletter__confirmed">
+                <Check size={15} strokeWidth={1.75} />
+                <span>Registered for seasonal dispatches.</span>
+              </div>
+            ) : (
+              <form className="footer-newsletter" onSubmit={handleNewsletter}>
+                <input
+                  type="email"
+                  required
+                  aria-label="Email address for seasonal dispatches"
+                  placeholder="YOUR EMAIL ADDRESS"
+                  className="footer-newsletter__input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <button
+                  type="submit"
+                  className="footer-newsletter__btn"
+                  aria-label="Subscribe to dispatches"
+                >
+                  <ArrowRight size={16} strokeWidth={1.5} />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {HOTEL_BRAND.name}. All Rights Reserved.
+          </span>
+          <span>Check-in 15:00 · Departure 12:00 · Private Chauffeur Available</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
