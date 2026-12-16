@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="pv-crest-title">
+  <title id="pv-crest-title">Park Victoria Hotel Architectural Crest</title>
+  <defs>
+    <linearGradient id="pvBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DEC089" />
+      <stop offset="50%" stop-color="#B59260" />
+      <stop offset="100%" stop-color="#8A693B" />
+    </linearGradient>
+    <clipPath id="pvLatticeClip">
+      <rect x="12" y="12" width="96" height="96" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Architectural 90-Degree Frame -->
+  <rect x="1" y="1" width="118" height="118" fill="#141210" stroke="url(#pvBrass)" stroke-width="2" />
+  <rect x="7" y="7" width="106" height="106" fill="none" stroke="#967547" stroke-width="0.8" stroke-opacity="0.7" />
+
+  <!-- Deep Venetian Crimson Backing (Heritage Signage Homage) -->
+  <rect x="12" y="12" width="96" height="96" fill="#6D1719" />
+
+  <!-- Brass Octagonal Fretwork Lattice (3x3 Architectural Grille) -->
+  <g clip-path="url(#pvLatticeClip)" stroke="url(#pvBrass)" stroke-width="2.2" fill="none">
+    <!-- Row 1 Octagons -->
+    <polygon points="21,12 35,12 44,21 44,35 35,44 21,44 12,35 12,21" />
+    <polygon points="53,12 67,12 76,21 76,35 67,44 53,44 44,35 44,21" />
+    <polygon points="85,12 99,12 108,21 108,35 99,44 85,44 76,35 76,21" />
+    <!-- Row 2 Octagons -->
+    <polygon points="21,44 35,44 44,53 44,67 35,76 21,76 12,67 12,53" />
+    <polygon points="53,44 67,44 76,53 76,67 67,76 53,76 44,67 44,53" />
+    <polygon points="85,44 99,44 108,53 108,67 99,76 85,76 76,67 76,53" />
+    <!-- Row 3 Octagons -->
+    <polygon points="21,76 35,76 44,85 44,99 35,108 21,108 12,99 12,85" />
+    <polygon points="53,76 67,76 76,85 76,99 67,108 53,108 44,99 44,85" />
+    <polygon points="85,76 99,76 108,85 108,99 99,108 85,108 76,99 76,85" />
+    <!-- Intersection Nodes -->
+    <g fill="url(#pvBrass)" stroke="none">
+      <rect x="41.5" y="41.5" width="5" height="5" transform="rotate(45 44 44)" />
+      <rect x="73.5" y="41.5" width="5" height="5" transform="rotate(45 76 44)" />
+      <rect x="41.5" y="73.5" width="5" height="5" transform="rotate(45 44 76)" />
+      <rect x="73.5" y="73.5" width="5" height="5" transform="rotate(45 76 76)" />
+    </g>
+  </g>
+
+  <!-- Central Obsidian Monogram Plaque -->
+  <rect x="27" y="23" width="66" height="49" fill="#141210" stroke="url(#pvBrass)" stroke-width="1.4" />
+  <rect x="30.5" y="26.5" width="59" height="42" fill="none" stroke="#967547" stroke-width="0.6" stroke-opacity="0.65" />
+
+  <!-- Custom Vector PV Monogram -->
+  <g fill="url(#pvBrass)">
+    <!-- Letter P -->
+    <path d="M38 35 H49.5 C55.2 35 58.6 38 58.6 42.6 C58.6 47.2 55.2 50.2 49.5 50.2 H43.6 V60 H38 V35 Z M43.6 39.2 V46 H49.1 C51.9 46 53.3 44.7 53.3 42.6 C53.3 40.5 51.9 39.2 49.1 39.2 H43.6 Z" />
+    <!-- Letter V -->
+    <path d="M59.2 35 H65.1 L70.9 52.8 L76.7 35 H82.2 L73.2 60 H68.2 L59.2 35 Z" />
+  </g>
+
+  <!-- Signature | HOTEL | Band -->
+  <rect x="12" y="77" width="96" height="20" fill="#141210" stroke="url(#pvBrass)" stroke-width="1.2" />
+  <line x1="29" y1="80.5" x2="29" y2="93.5" stroke="#B59260" stroke-width="1" />
+  <line x1="91" y1="80.5" x2="91" y2="93.5" stroke="#B59260" stroke-width="1" />
+  <text
+    x="60"
+    y="90.5"
+    text-anchor="middle"
+    fill="#DEC089"
+    font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif"
+    font-size="9.5"
+    font-weight="600"
+    letter-spacing="4.2"
+  >HOTEL</text>
+</svg>

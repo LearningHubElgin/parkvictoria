@@ -76,7 +76,7 @@ export default function SuiteModal({ suite, onClose, onReserve }) {
 
           <div className="suite-modal__footer">
             <div>
-              <span className="suite-modal__rate">£{suite.rate.toLocaleString()}</span>
+              <span className="suite-modal__rate">₹{suite.rate.toLocaleString('en-IN')}</span>
               <span className="suite-modal__unit"> per night · incl. Conservatory breakfast</span>
             </div>
             <button

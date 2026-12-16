@@ -2,10 +2,13 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
 import { THERMAL_RITUALS } from '../data/hotelData';
+import { GoldenFriezeBorder, GoldenSectionFrame } from './RoyalOrnament';
 
 export default function ThermalSection({ onOpenBooking }) {
   return (
-    <section id="thermal" className="thermal-section">
+    <section id="thermal" className="thermal-section dark-framed-section">
+      <GoldenFriezeBorder />
+      <GoldenSectionFrame />
       <div className="container">
         <div className="thermal-grid">
           <div className="thermal-copy">
@@ -29,7 +32,7 @@ export default function ThermalSection({ onOpenBooking }) {
                     <span className="thermal-ritual__code">{ritual.code}</span>
                     <h3 className="thermal-ritual__name">{ritual.name}</h3>
                     <span className="thermal-ritual__meta">
-                      {ritual.duration} · £{ritual.price}
+                      {ritual.duration} · ₹{ritual.price.toLocaleString('en-IN')}
                     </span>
                   </div>
                   <p className="thermal-ritual__desc">{ritual.description}</p>

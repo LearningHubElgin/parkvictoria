@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { EXPERIENCES_LEDGER, GALLERY_ITEMS } from '../data/hotelData';
+import { GoldenFriezeBorder, GoldenSectionFrame } from './RoyalOrnament';
 
 export default function ExperiencesAndGallery({ onOpenConcierge }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -24,11 +25,13 @@ export default function ExperiencesAndGallery({ onOpenConcierge }) {
 
   return (
     <>
-      <section className="experiences-section">
+      <section className="experiences-section dark-framed-section">
+        <GoldenFriezeBorder />
+        <GoldenSectionFrame />
         <div className="container">
-          <div className="section-header">
+          <div className="section-header section-header--dark">
             <div>
-              <span className="eyebrow">
+              <span className="eyebrow eyebrow--ivory">
                 <span className="eyebrow-rule" />
                 05 · Seasonal Estate Calendar
               </span>
@@ -37,7 +40,7 @@ export default function ExperiencesAndGallery({ onOpenConcierge }) {
               </h2>
             </div>
 
-            <button type="button" className="btn btn--outline-dark" onClick={onOpenConcierge}>
+            <button type="button" className="btn btn--outline-ivory" onClick={onOpenConcierge}>
               Request Private Itinerary
             </button>
           </div>
@@ -56,6 +59,8 @@ export default function ExperiencesAndGallery({ onOpenConcierge }) {
           </div>
         </div>
       </section>
+
+      <GoldenFriezeBorder />
 
       <section id="gallery" className="gallery-section">
         <div className="container">

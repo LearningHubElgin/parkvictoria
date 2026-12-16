@@ -53,7 +53,7 @@ export default function ReservationDrawer({
   const handleConfirm = (e) => {
     e.preventDefault();
     const randomCode = Math.floor(1000 + Math.random() * 9000);
-    setConfirmationRef(`PH-2026-${randomCode}`);
+    setConfirmationRef(`PV-2026-${randomCode}`);
   };
 
   const handleResetAndClose = () => {
@@ -118,13 +118,13 @@ export default function ReservationDrawer({
               </div>
               <div className="booking-summary-box__row booking-summary-box__total">
                 <span>Estimated Total</span>
-                <span>£{totalEstimate.toLocaleString()}</span>
+                <span>₹{totalEstimate.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
             <p className="booking-confirmed__note">
               A formal itinerary and arrival dossier will be dispatched to{' '}
-              <strong>{guestEmail}</strong>. For immediate changes, reach {HOTEL_BRAND.phone}.
+              <strong>{guestEmail}</strong>. For immediate changes, reach +91 {HOTEL_BRAND.phone}.
             </p>
 
             <button
@@ -150,7 +150,7 @@ export default function ReservationDrawer({
               >
                 {SUITES_DATA.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} — £{s.rate.toLocaleString()}/night
+                    {s.name} — ₹{s.rate.toLocaleString('en-IN')}/night
                   </option>
                 ))}
               </select>
@@ -202,7 +202,9 @@ export default function ReservationDrawer({
                         onChange={() => toggleEnhancement(item.id)}
                       />
                       <span className="enhancement-item__text">{item.label}</span>
-                      <span className="enhancement-item__price">+£{item.price}</span>
+                      <span className="enhancement-item__price">
+                        +₹{item.price.toLocaleString('en-IN')}
+                      </span>
                     </label>
                   );
                 })}
@@ -259,17 +261,17 @@ export default function ReservationDrawer({
                 <span>
                   {selectedSuite.name} × {nights} {nights === 1 ? 'night' : 'nights'}
                 </span>
-                <span>£{roomSubtotal.toLocaleString()}</span>
+                <span>₹{roomSubtotal.toLocaleString('en-IN')}</span>
               </div>
               {enhancementsTotal > 0 && (
                 <div className="booking-summary-box__row">
                   <span>Curated Enhancements</span>
-                  <span>£{enhancementsTotal.toLocaleString()}</span>
+                  <span>₹{enhancementsTotal.toLocaleString('en-IN')}</span>
                 </div>
               )}
               <div className="booking-summary-box__row booking-summary-box__total">
                 <span>Total Estimate (Taxes Included)</span>
-                <span>£{totalEstimate.toLocaleString()}</span>
+                <span>₹{totalEstimate.toLocaleString('en-IN')}</span>
               </div>
             </div>
 

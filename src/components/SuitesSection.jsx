@@ -90,7 +90,9 @@ export default function SuitesSection({ onInspectSuite, onReserveSuite }) {
 
                 <div className="suite-card__footer">
                   <div className="suite-card__rate">
-                    <span className="suite-card__rate-amount">£{suite.rate.toLocaleString()}</span>
+                    <span className="suite-card__rate-amount">
+                      ₹{suite.rate.toLocaleString('en-IN')}
+                    </span>
                     <span className="suite-card__rate-unit"> / night</span>
                   </div>
 

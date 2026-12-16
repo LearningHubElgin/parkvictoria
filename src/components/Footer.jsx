@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { HOTEL_BRAND } from '../data/hotelData';
+import { HOTEL_BRAND, NAV_PAGES } from '../data/hotelData';
+import BrandLogo from './BrandLogo';
+import { GoldenFriezeBorder, GoldenSectionFrame } from './RoyalOrnament';
 
-export default function Footer({ onOpenBooking }) {
+export default function Footer({ onNavigate, onOpenBooking }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -13,16 +15,25 @@ export default function Footer({ onOpenBooking }) {
     setEmail('');
   };
 
+  const handleLink = (e, pageId) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(pageId);
+  };
+
   return (
-    <footer className="site-footer">
+    <footer className="site-footer dark-framed-section">
+      <GoldenFriezeBorder />
+      <GoldenSectionFrame />
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand-col">
-            <div className="footer-monogram">{HOTEL_BRAND.monogram}</div>
-            <h2 className="display-heading footer-brand-col__title">{HOTEL_BRAND.name}</h2>
+            <div className="footer-logo-wrap">
+              <BrandLogo size="footer" />
+            </div>
             <p className="footer-brand-col__desc">
-              A quiet limestone sanctuary in Regent Quarter. Private residences, seasonal hearth
-              dining, and subterranean thermal baths.
+              A quiet limestone sanctuary in Esplanade, Kolkata — <em>{HOTEL_BRAND.motto}</em>.
+              Private residences, seasonal hearth dining, and subterranean thermal baths.
             </p>
             <button type="button" className="btn btn--brass" onClick={() => onOpenBooking()}>
               Begin a Reservation
@@ -32,37 +43,35 @@ export default function Footer({ onOpenBooking }) {
           <div className="footer-col">
             <h3 className="footer-col__heading">The Estate</h3>
             <ul className="footer-links">
-              <li>
-                <a href="#architecture">1928 Architecture</a>
-              </li>
-              <li>
-                <a href="#suites">Suites &amp; Pavilions</a>
-              </li>
-              <li>
-                <a href="#culinary">L’Orangerie Dining</a>
-              </li>
-              <li>
-                <a href="#thermal">Thermal Sanctuary</a>
-              </li>
-              <li>
-                <a href="#gallery">Visual Monograph</a>
-              </li>
+              {NAV_PAGES.map((page) => (
+                <li key={page.id}>
+                  <a href={page.path} onClick={(e) => handleLink(e, page.id)}>
+                    {page.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="footer-col">
             <h3 className="footer-col__heading">Concierge &amp; Arrival</h3>
             <div className="footer-contact">
+              <p>{HOTEL_BRAND.address}</p>
+              <p>{HOTEL_BRAND.coordinatesFormatted}</p>
               <p>
-                {HOTEL_BRAND.location}
-                <br />
-                {HOTEL_BRAND.city}
-              </p>
-              <p>{HOTEL_BRAND.coordinates}</p>
-              <p>
-                <a href={`tel:${HOTEL_BRAND.phone.replace(/\s+/g, '')}`}>{HOTEL_BRAND.phone}</a>
+                <a href={HOTEL_BRAND.phoneHref}>+91 {HOTEL_BRAND.phone}</a>
                 <br />
                 <a href={`mailto:${HOTEL_BRAND.email}`}>{HOTEL_BRAND.email}</a>
+              </p>
+              <p>
+                <a
+                  href={HOTEL_BRAND.googleMapsDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-map-link"
+                >
+                  View on Google Maps →
+                </a>
               </p>
             </div>
           </div>
@@ -105,7 +114,7 @@ export default function Footer({ onOpenBooking }) {
           <span>
             © {new Date().getFullYear()} {HOTEL_BRAND.name}. All Rights Reserved.
           </span>
-          <span>Check-in 15:00 · Departure 12:00 · Private Chauffeur Available</span>
+          <span>Check-in 14:00 · Departure 12:00 · Esplanade, Kolkata</span>
         </div>
       </div>
     </footer>

@@ -1,16 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { HOTEL_BRAND } from '../data/hotelData';
+import { HOTEL_BRAND, NAV_PAGES } from '../data/hotelData';
+import BrandLogo from './BrandLogo';
 
-const NAV_LINKS = [
-  { label: 'Architecture', href: '#architecture' },
-  { label: 'Suites', href: '#suites' },
-  { label: 'Culinary', href: '#culinary' },
-  { label: 'Thermal Baths', href: '#thermal' },
-  { label: 'Gallery', href: '#gallery' },
-];
-
-export default function Navbar({ onOpenBooking }) {
+export default function Navbar({ currentPage, onNavigate, onOpenBooking }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -21,28 +14,40 @@ export default function Navbar({ onOpenBooking }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLinkClick = () => {
+  const handleNav = (e, pageId) => {
+    e.preventDefault();
     setMobileOpen(false);
+    onNavigate(pageId);
   };
 
   return (
     <>
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
         <div className="container site-header__inner">
-          <a href="#top" className="site-brand" aria-label={HOTEL_BRAND.name}>
-            <span className="site-brand__monogram">{HOTEL_BRAND.monogram}</span>
-            <span className="site-brand__meta">
-              <span className="site-brand__name">{HOTEL_BRAND.name}</span>
-              <span className="site-brand__est">{HOTEL_BRAND.established} · LONDON</span>
-            </span>
+          <a
+            href="/"
+            className="site-brand"
+            aria-label={HOTEL_BRAND.name}
+            onClick={(e) => handleNav(e, 'home')}
+          >
+            <BrandLogo size="header" />
           </a>
 
           <nav className="site-nav" aria-label="Primary Navigation">
-            {NAV_LINKS.map((item) => (
-              <a key={item.href} href={item.href} className="site-nav__link">
-                {item.label}
-              </a>
-            ))}
+            {NAV_PAGES.map((item) => {
+              const active = currentPage === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`site-nav__link ${active ? 'site-nav__link--active' : ''}`}
+                  onClick={(e) => handleNav(e, item.id)}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="site-header__actions">
@@ -70,12 +75,15 @@ export default function Navbar({ onOpenBooking }) {
       {mobileOpen && (
         <div className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
           <div className="mobile-drawer__links">
-            {NAV_LINKS.map((item, idx) => (
+            {NAV_PAGES.map((item, idx) => (
               <a
-                key={item.href}
-                href={item.href}
-                className="mobile-drawer__link"
-                onClick={handleLinkClick}
+                key={item.id}
+                href={item.path}
+                aria-current={currentPage === item.id ? 'page' : undefined}
+                className={`mobile-drawer__link ${
+                  currentPage === item.id ? 'mobile-drawer__link--active' : ''
+                }`}
+                onClick={(e) => handleNav(e, item.id)}
               >
                 <span className="mobile-drawer__index">0{idx + 1}</span>
                 <span>{item.label}</span>
@@ -84,9 +92,9 @@ export default function Navbar({ onOpenBooking }) {
           </div>
           <div className="mobile-drawer__footer">
             <p className="mobile-drawer__address">
-              {HOTEL_BRAND.location}
+              {HOTEL_BRAND.address}
               <br />
-              {HOTEL_BRAND.city}
+              Tel: {HOTEL_BRAND.phone}
             </p>
             <button
               type="button"

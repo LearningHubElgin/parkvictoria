@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 144" width="560" height="144" role="img" aria-labelledby="pv-logo-title">
+  <title id="pv-logo-title">Park Victoria Hotel Full Vector Logo</title>
+  <defs>
+    <linearGradient id="pvLogoBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2C48E" />
+      <stop offset="50%" stop-color="#B59260" />
+      <stop offset="100%" stop-color="#8A693B" />
+    </linearGradient>
+    <clipPath id="pvLogoLattice">
+      <rect x="24" y="24" width="96" height="96" />
+    </clipPath>
+  </defs>
+
+  <!-- Background Slate Plate -->
+  <rect x="0" y="0" width="560" height="144" fill="#141210" />
+  <rect x="4" y="4" width="552" height="136" fill="none" stroke="#967547" stroke-width="0.9" stroke-opacity="0.55" />
+
+  <!-- Left Architectural Crest (120x120 centered vertically at x=12, y=12) -->
+  <g>
+    <rect x="13" y="13" width="118" height="118" fill="#141210" stroke="url(#pvLogoBrass)" stroke-width="1.8" />
+    <rect x="19" y="19" width="106" height="106" fill="none" stroke="#967547" stroke-width="0.8" stroke-opacity="0.65" />
+    <rect x="24" y="24" width="96" height="96" fill="#6D1719" />
+
+    <!-- Octagonal Brass Grille -->
+    <g clip-path="url(#pvLogoLattice)" stroke="url(#pvLogoBrass)" stroke-width="2.1" fill="none">
+      <polygon points="33,24 47,24 56,33 56,47 47,56 33,56 24,47 24,33" />
+      <polygon points="65,24 79,24 88,33 88,47 79,56 65,56 56,47 56,33" />
+      <polygon points="97,24 111,24 120,33 120,47 111,56 97,56 88,47 88,33" />
+
+      <polygon points="33,56 47,56 56,65 56,79 47,88 33,88 24,79 24,65" />
+      <polygon points="65,56 79,56 88,65 88,79 79,88 65,88 56,79 56,65" />
+      <polygon points="97,56 111,56 120,65 120,79 111,88 97,88 88,79 88,65" />
+
+      <polygon points="33,88 47,88 56,97 56,111 47,120 33,120 24,111 24,97" />
+      <polygon points="65,88 79,88 88,97 88,111 79,120 65,120 56,111 56,97" />
+      <polygon points="97,88 111,88 120,97 120,111 111,120 97,120 88,111 88,97" />
+
+      <g fill="url(#pvLogoBrass)" stroke="none">
+        <rect x="53.5" y="53.5" width="5" height="5" transform="rotate(45 56 56)" />
+        <rect x="85.5" y="53.5" width="5" height="5" transform="rotate(45 88 56)" />
+        <rect x="53.5" y="85.5" width="5" height="5" transform="rotate(45 56 88)" />
+        <rect x="85.5" y="85.5" width="5" height="5" transform="rotate(45 88 88)" />
+      </g>
+    </g>
+
+    <!-- Monogram Plaque -->
+    <rect x="39" y="36" width="66" height="48" fill="#141210" stroke="url(#pvLogoBrass)" stroke-width="1.3" />
+    <g fill="url(#pvLogoBrass)">
+      <path d="M50 47.5 H61.5 C67.2 47.5 70.6 50.5 70.6 55.1 C70.6 59.7 67.2 62.7 61.5 62.7 H55.6 V72.5 H50 V47.5 Z M55.6 51.7 V58.5 H61.1 C63.9 58.5 65.3 57.2 65.3 55.1 C65.3 53 63.9 51.7 61.1 51.7 H55.6 Z" />
+      <path d="M71.2 47.5 H77.1 L82.9 65.3 L88.7 47.5 H94.2 L85.2 72.5 H80.2 L71.2 47.5 Z" />
+    </g>
+
+    <!-- Crest Footer Band -->
+    <rect x="24" y="89" width="96" height="20" fill="#141210" stroke="url(#pvLogoBrass)" stroke-width="1.1" />
+    <line x1="41" y1="92.5" x2="41" y2="105.5" stroke="#B59260" stroke-width="1" />
+    <line x1="103" y1="92.5" x2="103" y2="105.5" stroke="#B59260" stroke-width="1" />
+    <text
+      x="72"
+      y="102.5"
+      text-anchor="middle"
+      fill="#DEC089"
+      font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif"
+      font-size="9.5"
+      font-weight="600"
+      letter-spacing="4.2"
+    >HOTEL</text>
+  </g>
+
+  <!-- Right Wordmark & Signature | HOTEL | Plaque -->
+  <g transform="translate(158, 0)">
+    <text
+      x="2"
+      y="37"
+      fill="#B59260"
+      font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif"
+      font-size="9"
+      font-weight="500"
+      letter-spacing="3.6"
+    >ARCHITECTURAL SANCTUARY · EST. 1928</text>
+
+    <text
+      x="0"
+      y="80"
+      fill="#F4F0E8"
+      font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+      font-size="40"
+      font-weight="500"
+      letter-spacing="3.5"
+    >PARK VICTORIA</text>
+
+    <!-- Horizontal Band Echoing Signage Plaque -->
+    <line x1="2" y1="105" x2="112" y2="105" stroke="#967547" stroke-width="1" />
+    <rect x="122" y="93" width="132" height="24" fill="#1C1916" stroke="url(#pvLogoBrass)" stroke-width="1.1" />
+    <line x1="136" y1="97" x2="136" y2="113" stroke="#B59260" stroke-width="1" />
+    <line x1="240" y1="97" x2="240" y2="113" stroke="#B59260" stroke-width="1" />
+    <text
+      x="188"
+      y="109"
+      text-anchor="middle"
+      fill="#DEC089"
+      font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif"
+      font-size="11.5"
+      font-weight="600"
+      letter-spacing="6"
+    >HOTEL</text>
+    <line x1="264" y1="105" x2="374" y2="105" stroke="#967547" stroke-width="1" />
+  </g>
+</svg>

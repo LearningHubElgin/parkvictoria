@@ -223,11 +223,11 @@ blockquote {
   outline-offset: 2px;
 }
 
-/* Subtle Entrance Animation */
+/* Subtle Entrance Animation (No invisible/faded initial flash) */
 @keyframes editorialFade {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    opacity: 0.92;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -236,5 +236,5 @@ blockquote {
 }
 
 .fade-in-up {
-  animation: editorialFade 0.9s var(--ease-architectural) both;
+  animation: editorialFade 0.45s var(--ease-architectural) both;
 }

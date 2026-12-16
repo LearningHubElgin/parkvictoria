@@ -1,8 +1,9 @@
 import React from 'react';
 import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
-import { ESTATE_FACTS } from '../data/hotelData';
+import { ARCHITECTURE_PILLARS, ESTATE_FACTS } from '../data/hotelData';
+import { RoyalFiligreeRule } from './RoyalOrnament';
 
-export default function ManifestoSection() {
+export default function ManifestoSection({ showPillars = false }) {
   return (
     <section id="architecture" className="manifesto-section">
       <div className="container">
@@ -14,20 +15,22 @@ export default function ManifestoSection() {
             </span>
 
             <h2 className="display-heading manifesto-copy__heading">
-              Crafted from Portland Stone, <em>Smoked Oak</em>, and Quiet Proportion.
+              Crafted from Hand-Cut Stone, <em>Burmese Teak</em>, and Quiet Proportion.
             </h2>
 
+            <RoyalFiligreeRule tone="dark" />
+
             <p className="manifesto-copy__lead">
-              Originally commissioned as a private botanical club in 1928, The Park Hotel restores
-              classic orthogonal masonry into an intimate modern residence. No curved ornaments, no
-              theatrical excess—only honed travertine, quiet shadows, and views into an ancient
-              walled courtyard.
+              Originally commissioned as a private botanical club in 1928 off Free School Street,
+              Hotel Park Victoria restores classic orthogonal masonry into an intimate Kolkata
+              residence. No curved ornaments, no theatrical excess—only honed limestone, quiet
+              shadows, and views into a shaded walled courtyard.
             </p>
 
             <p className="manifesto-copy__body">
-              Each corridor is calibrated to absorb city noise, guiding guests from the sunlit
-              double-height reception monolith toward forty-two private chambers, a subterranean
-              basalt bathhouse, and our candlelit evening dining room.
+              Each corridor is calibrated to hush Esplanade’s urban pulse, guiding guests from the
+              sunlit double-height reception monolith toward forty-two private chambers, a
+              subterranean basalt bathhouse, and our candlelit evening dining room.
             </p>
 
             <div className="estate-ledger" aria-label="Estate Specifications">
@@ -51,12 +54,24 @@ export default function ManifestoSection() {
                 />
               </div>
               <figcaption className="manifesto-visual__caption">
-                <span>FIG. 01 — MAIN RECEPTION MONOLITH &amp; OAK LIBRARY</span>
+                <span>FIG. 01 — MAIN RECEPTION MONOLITH &amp; TEAK LIBRARY</span>
                 <span>NATURAL DAYLIGHT · NORTH WING</span>
               </figcaption>
             </figure>
           </div>
         </div>
+
+        {showPillars && (
+          <div className="architecture-pillars">
+            {ARCHITECTURE_PILLARS.map((pillar) => (
+              <article key={pillar.code} className="architecture-pillar-card">
+                <span className="experience-card__tag">{pillar.code}</span>
+                <h3 className="display-heading architecture-pillar-card__title">{pillar.title}</h3>
+                <p className="architecture-pillar-card__desc">{pillar.description}</p>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

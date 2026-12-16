@@ -39,42 +39,132 @@
 .site-brand {
   display: inline-flex;
   align-items: center;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
   gap: 0.9rem;
 }
 
-.site-brand__monogram {
-  width: 2.5rem;
-  height: 2.5rem;
-  display: grid;
-  place-items: center;
-  border: 1px solid currentColor;
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  letter-spacing: 0.12em;
+.brand-emblem-img {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
-.site-brand__meta {
+.brand-lockup__text {
   display: flex;
   flex-direction: column;
+  gap: 0.22rem;
 }
 
-.site-brand__name {
+.brand-lockup__title {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
 }
 
-.site-brand__est {
+.brand-lockup--footer .brand-lockup__title {
+  font-size: 1.65rem;
+  color: var(--brass-light);
+}
+
+.brand-lockup__subrow {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.brand-lockup__rule {
+  flex: 1;
+  height: 1px;
+  min-width: 0.85rem;
+  background-color: var(--brass);
+}
+
+.brand-lockup__star {
+  font-size: 0.5rem;
+  color: var(--brass);
+  line-height: 1;
+}
+
+.brand-lockup__hotel {
+  font-family: var(--font-sans);
   font-size: 0.625rem;
-  letter-spacing: 0.22em;
-  opacity: 0.72;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--brass);
+  line-height: 1;
+}
+
+.site-header:not(.site-header--scrolled) .brand-lockup__hotel,
+.brand-lockup--footer .brand-lockup__hotel {
+  color: var(--brass-light);
+}
+
+.site-header:not(.site-header--scrolled) .brand-lockup__star,
+.brand-lockup--footer .brand-lockup__star {
+  color: var(--brass-light);
+}
+
+.brand-lockup__motto {
+  margin-top: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-ivory-muted);
+}
+
+.footer-logo-wrap {
+  margin-bottom: 1.5rem;
+}
+
+.royal-filigree {
+  margin: 0.5rem 0 1.35rem;
+}
+
+.royal-filigree__svg {
+  display: block;
+  max-width: 100%;
+}
+
+.hero__motto-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding: 0.55rem 1.15rem;
+  background-color: rgba(19, 23, 26, 0.84);
+  border: 1px solid var(--border-dark-strong);
+  outline: 1px solid rgba(223, 191, 120, 0.28);
+  outline-offset: -4px;
+}
+
+.hero__motto-plaque .royal-filigree {
+  margin: 0;
+}
+
+.hero__motto-plaque .royal-filigree__svg {
+  width: 150px;
+  height: 20px;
+}
+
+.hero__motto-plaque span {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--brass-light);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 1.85rem;
 }
 
 .site-nav__link {
@@ -84,6 +174,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   padding-bottom: 0.25rem;
+  white-space: nowrap;
 }
 
 .site-nav__link::after {
@@ -93,12 +184,29 @@
   bottom: 0;
   width: 0;
   height: 1px;
-  background-color: var(--brass);
+  background-color: var(--brass-light);
   transition: width var(--duration-base) var(--ease-architectural);
 }
 
-.site-nav__link:hover::after {
+.site-header--scrolled .site-nav__link::after {
+  background-color: var(--brass-dark);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link--active::after {
   width: 100%;
+}
+
+.site-nav__link--active {
+  color: var(--brass-light);
+}
+
+.site-header--scrolled .site-nav__link--active {
+  color: var(--brass-dark);
+}
+
+.mobile-drawer__link--active {
+  color: var(--brass-light);
 }
 
 .site-header__actions {
@@ -187,12 +295,10 @@
 .hero__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(20, 18, 16, 0.48) 0%,
-    rgba(20, 18, 16, 0.28) 45%,
-    rgba(20, 18, 16, 0.88) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(19, 23, 26, 0.52) 0%,
+      rgba(19, 23, 26, 0.36) 40%,
+      rgba(19, 23, 26, 0.9) 100%);
 }
 
 .hero__content {
@@ -250,7 +356,7 @@
 /* Horizontal 90° Booking Bar */
 .booking-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  grid-template-columns: 1fr 1fr 0.72fr 1.45fr auto;
   background-color: var(--bg-alabaster);
   color: var(--ink-primary);
   border: 1px solid var(--border-light-strong);
@@ -288,12 +394,27 @@
   min-height: 100%;
 }
 
-/* 3. SECTION 01: MANIFESTO & ARCHITECTURAL LEDGER
+/* 3. CONTINUOUS CREAM-WHITE ATELIER BAND (MANIFESTO + SUITES)
    -------------------------------------------------------------------------- */
-.manifesto-section {
-  padding: var(--section-pad) 0;
+.cream-atelier-band {
+  position: relative;
   background-color: var(--bg-alabaster);
-  border-bottom: 1px solid var(--border-light);
+  background-image:
+    linear-gradient(180deg,
+      rgba(245, 241, 232, 0.25) 0%,
+      rgba(245, 241, 232, 0.14) 50%,
+      rgba(245, 241, 232, 0.28) 100%),
+    url('/brand/bg-cream-atelier.jpg');
+  background-repeat: no-repeat, repeat;
+  background-position: center top, center top;
+  background-size: 100% 100%, 540px auto;
+}
+
+.manifesto-section {
+  position: relative;
+  z-index: 2;
+  padding: var(--section-pad) 0 clamp(3rem, 5vw, 5rem);
+  background: transparent;
 }
 
 .manifesto-grid {
@@ -359,8 +480,10 @@
 
 .manifesto-visual__figure {
   border: 1px solid var(--border-light-strong);
+  outline: 1px solid rgba(184, 142, 68, 0.24);
+  outline-offset: -6px;
   background-color: var(--bg-travertine);
-  padding: 0.9rem;
+  padding: 1rem;
 }
 
 .manifesto-visual__frame {
@@ -423,12 +546,13 @@
   color: var(--ink-ivory);
 }
 
-/* 5. SECTION 02: SUITES & PAVILIONS
+/* 5. SECTION 02: SUITES & PAVILIONS (CONTINUOUS CREAM BAND)
    -------------------------------------------------------------------------- */
 .suites-section {
-  padding: var(--section-pad) 0;
-  background-color: var(--bg-travertine);
-  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  z-index: 2;
+  padding: clamp(3rem, 5vw, 5rem) 0 var(--section-pad);
+  background: transparent;
 }
 
 .suites-grid {
@@ -442,6 +566,8 @@
   flex-direction: column;
   background-color: var(--bg-limestone-card);
   border: 1px solid var(--border-light-strong);
+  outline: 1px solid rgba(184, 142, 68, 0.22);
+  outline-offset: -6px;
 }
 
 .suite-card__media {
@@ -565,12 +691,130 @@
   padding: 0.75rem 1.2rem;
 }
 
-/* 6. SECTION 03: CULINARY & CELLAR (DARK OBSIDIAN)
+/* GOLDEN ARCHITECTURAL FRIEZE & 90-DEGREE DARK SECTION FRAMES
+   -------------------------------------------------------------------------- */
+.golden-frieze {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 34px;
+  line-height: 0;
+  background-color: #111417;
+}
+
+.golden-frieze__svg {
+  display: block;
+  width: 100%;
+  height: 34px;
+}
+
+.golden-frieze__center {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 0;
+  pointer-events: none;
+}
+
+.dark-framed-section {
+  position: relative;
+}
+
+.dark-framed-section>.golden-frieze {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.golden-section-frame {
+  position: absolute;
+  inset: 52px 22px 22px;
+  border: 1.5px solid rgba(223, 191, 120, 0.56);
+  outline: 1px solid rgba(158, 121, 54, 0.34);
+  outline-offset: -8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.golden-edge-crest {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+}
+
+.golden-edge-crest--top {
+  top: -14px;
+}
+
+.golden-edge-crest--bottom {
+  bottom: -14px;
+}
+
+.golden-corner {
+  position: absolute;
+  display: block;
+}
+
+.golden-corner--tl {
+  top: -1px;
+  left: -1px;
+}
+
+.golden-corner--tr {
+  top: -1px;
+  right: -1px;
+  transform: scaleX(-1);
+}
+
+.golden-corner--bl {
+  bottom: -1px;
+  left: -1px;
+  transform: scaleY(-1);
+}
+
+.golden-corner--br {
+  bottom: -1px;
+  right: -1px;
+  transform: scale(-1, -1);
+}
+
+/* 6. SECTION 03: CULINARY & CELLAR (DARK OBSIDIAN + GOLD DAMASK + GOLD FRAME)
    -------------------------------------------------------------------------- */
 .culinary-section {
-  padding: var(--section-pad) 0;
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--section-pad) + 1.5rem) 0 var(--section-pad);
   background-color: var(--bg-obsidian);
   color: var(--ink-ivory);
+}
+
+.culinary-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg,
+      rgba(19, 23, 26, 0.8) 0%,
+      rgba(19, 23, 26, 0.62) 50%,
+      rgba(19, 23, 26, 0.82) 100%),
+    url('/brand/bg-damask-gold.jpg');
+  background-repeat: no-repeat, repeat-x;
+  background-position: center center, center center;
+  background-size: 100% 100%, 760px auto;
+}
+
+.culinary-section .container,
+.thermal-section .container,
+.experiences-section .container,
+.gallery-section .container,
+.site-footer .container {
+  position: relative;
+  z-index: 2;
 }
 
 .culinary-grid {
@@ -587,8 +831,8 @@
 
 .culinary-visual__plate {
   padding: 1.75rem;
-  background-color: var(--bg-espresso);
-  border: 1px solid var(--border-dark);
+  background-color: rgba(19, 23, 26, 0.94);
+  border: 1px solid var(--border-dark-strong);
   border-top: none;
 }
 
@@ -631,8 +875,10 @@
 }
 
 .culinary-menu-card {
-  border: 1px solid var(--border-dark);
-  background-color: var(--bg-espresso);
+  border: 1px solid var(--border-dark-strong);
+  outline: 1px solid rgba(223, 191, 120, 0.24);
+  outline-offset: -6px;
+  background-color: rgba(19, 23, 26, 0.93);
   padding: 2rem;
 }
 
@@ -698,13 +944,31 @@
   padding-top: 1.75rem;
 }
 
-/* 7. SECTION 04: THERMAL BATHS (DEEP BOTANICAL MOSS)
+/* 7. SECTION 04: THERMAL BATHS (DEEP FOREST EMERALD + BOTANICAL DAMASK + GOLD FRAME)
    -------------------------------------------------------------------------- */
 .thermal-section {
-  padding: var(--section-pad) 0;
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--section-pad) + 1.5rem) 0 var(--section-pad);
   background-color: var(--bg-moss);
   color: var(--ink-ivory);
-  border-top: 1px solid var(--border-dark);
+}
+
+.thermal-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg,
+      rgba(20, 31, 24, 0.62) 0%,
+      rgba(24, 36, 29, 0.45) 50%,
+      rgba(20, 31, 24, 0.66) 100%),
+    url('/brand/bg-thermal-emerald.jpg');
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center center;
+  background-size: 100% 100%, 520px auto;
 }
 
 .thermal-grid {
@@ -784,26 +1048,50 @@
   color: var(--ink-ivory-muted);
 }
 
-/* 8. SECTION 05 & 06: EXPERIENCES & VISUAL MONOGRAPH
+/* 8. SECTION 05 & 06: EXPERIENCES (CROWN DAMASK + GOLD FRAME) & VISUAL MONOGRAPH (CREAM)
    -------------------------------------------------------------------------- */
 .experiences-section {
-  padding: var(--section-pad) 0;
-  background-color: var(--bg-alabaster);
-  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--section-pad) + 1.5rem) 0 var(--section-pad);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-ivory);
+}
+
+.experiences-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg,
+      rgba(19, 23, 26, 0.8) 0%,
+      rgba(19, 23, 26, 0.66) 50%,
+      rgba(19, 23, 26, 0.82) 100%),
+    url('/brand/bg-crown-damask.jpg');
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center top;
+  background-size: 100% 100%, 440px auto;
+}
+
+.section-header--dark {
+  border-bottom-color: var(--border-dark-strong);
 }
 
 .experiences-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--border-light-strong);
-  border-left: 1px solid var(--border-light-strong);
+  gap: 1.5rem;
 }
 
 .experience-card {
   padding: 2.25rem 2rem;
-  border-right: 1px solid var(--border-light-strong);
-  border-bottom: 1px solid var(--border-light-strong);
+  border: 1px solid var(--border-light-strong);
+  outline: 1px solid rgba(184, 142, 68, 0.24);
+  outline-offset: -6px;
   background-color: var(--bg-limestone-card);
+  color: var(--ink-primary);
 }
 
 .experience-card__top {
@@ -828,8 +1116,19 @@
 }
 
 .gallery-section {
+  position: relative;
+  overflow: hidden;
   padding: var(--section-pad) 0;
-  background-color: var(--bg-travertine);
+  background-color: var(--bg-alabaster);
+  background-image:
+    linear-gradient(180deg,
+      rgba(245, 241, 232, 0.25) 0%,
+      rgba(245, 241, 232, 0.14) 50%,
+      rgba(245, 241, 232, 0.28) 100%),
+    url('/brand/bg-cream-atelier.jpg');
+  background-repeat: no-repeat, repeat;
+  background-position: center top, center top;
+  background-size: 100% 100%, 540px auto;
 }
 
 .gallery-section__note {
@@ -847,7 +1146,9 @@
   text-align: left;
   background-color: var(--bg-limestone-card);
   border: 1px solid var(--border-light-strong);
-  padding: 0.75rem;
+  outline: 1px solid rgba(184, 142, 68, 0.22);
+  outline-offset: -5px;
+  padding: 0.85rem;
   transition: border-color var(--duration-base);
 }
 
@@ -1214,13 +1515,31 @@
   font-size: 0.95rem;
 }
 
-/* 10. FOOTER
+/* 10. FOOTER (DARK OBSIDIAN + DAMASK FRIEZE + GOLD FRAME)
    -------------------------------------------------------------------------- */
 .site-footer {
-  padding: 5rem 0 2.5rem;
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 0 3rem;
   background-color: var(--bg-obsidian);
   color: var(--ink-ivory);
-  border-top: 1px solid var(--border-dark);
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg,
+      rgba(19, 23, 26, 0.88) 0%,
+      rgba(19, 23, 26, 0.78) 52%,
+      rgba(19, 23, 26, 0.92) 100%),
+    url('/brand/bg-damask-gold.jpg');
+  background-repeat: no-repeat, repeat-x;
+  background-position: center center, center center;
+  background-size: 100% 100%, 720px auto;
 }
 
 .footer-top {
@@ -1344,6 +1663,247 @@
   color: var(--ink-ivory-muted);
 }
 
+.footer-map-link {
+  color: var(--brass-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-map-link:hover {
+  text-decoration: underline;
+}
+
+/* 11. SUBPAGE BANNER, ARCHITECTURE PILLARS & GOOGLE MAP LOCATION SECTION
+   -------------------------------------------------------------------------- */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 9.5rem 0 0;
+  background-color: var(--bg-obsidian);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(19, 23, 26, 0.88) 0%,
+      rgba(19, 23, 26, 0.74) 55%,
+      rgba(19, 23, 26, 0.9) 100%
+    ),
+    url('/brand/bg-crown-damask.jpg');
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center top;
+  background-size: 100% 100%, 440px auto;
+  color: var(--ink-ivory);
+}
+
+.page-banner .golden-section-frame {
+  inset: 7.25rem 22px 54px;
+}
+
+.page-banner > .golden-frieze {
+  position: relative;
+  top: auto;
+}
+
+.page-banner__inner {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 4.5rem;
+}
+
+.page-banner__crumb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.page-banner__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+
+.page-banner__back:hover {
+  color: var(--ink-ivory);
+}
+
+.page-banner__brand-note {
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ivory-muted);
+}
+
+.page-banner__title {
+  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+  margin: 0.85rem 0 0.5rem;
+}
+
+.page-banner__subtitle {
+  max-width: 42rem;
+  font-size: 1.02rem;
+  color: var(--ink-ivory-muted);
+}
+
+.architecture-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 3.75rem;
+}
+
+.architecture-pillar-card {
+  padding: 2rem;
+  background-color: var(--bg-limestone-card);
+  border: 1px solid var(--border-light-strong);
+  outline: 1px solid rgba(184, 142, 68, 0.24);
+  outline-offset: -6px;
+}
+
+.architecture-pillar-card__title {
+  font-size: 1.55rem;
+  margin: 0.85rem 0 0.65rem;
+}
+
+.architecture-pillar-card__desc {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.location-section {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--section-pad) + 1.5rem) 0 var(--section-pad);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-ivory);
+}
+
+.location-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(19, 23, 26, 0.88) 0%,
+      rgba(19, 23, 26, 0.76) 50%,
+      rgba(19, 23, 26, 0.9) 100%
+    ),
+    url('/brand/bg-crown-damask.jpg');
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center top;
+  background-size: 100% 100%, 440px auto;
+}
+
+.location-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.location-info__title {
+  font-size: clamp(2.05rem, 3.4vw, 3.1rem);
+  margin: 1rem 0 0.75rem;
+}
+
+.location-info__lead {
+  color: var(--ink-ivory-muted);
+  margin-bottom: 2rem;
+}
+
+.location-ledger {
+  border-top: 1px solid var(--border-dark);
+  margin-bottom: 2rem;
+}
+
+.location-ledger__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.location-ledger__icon {
+  color: var(--brass-light);
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.location-ledger__label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 0.2rem;
+}
+
+.location-ledger__val {
+  font-size: 0.95rem;
+  color: var(--ink-ivory);
+}
+
+.location-ledger__link:hover {
+  color: var(--brass-light);
+}
+
+.location-actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.location-map-wrap {
+  border: 1px solid var(--border-dark-strong);
+  outline: 1px solid rgba(223, 191, 120, 0.28);
+  outline-offset: -6px;
+  padding: 0.85rem;
+  background-color: rgba(19, 23, 26, 0.94);
+}
+
+.location-map-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border-dark);
+  background-color: #0e1114;
+}
+
+.location-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: contrast(1.04) saturate(0.88);
+}
+
+.location-map-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-ivory-muted);
+}
+
 /* 11. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
 @media (max-width: 1080px) {
@@ -1363,6 +1923,7 @@
   .manifesto-grid,
   .culinary-grid,
   .thermal-grid,
+  .location-grid,
   .suite-modal {
     grid-template-columns: 1fr;
   }
@@ -1373,6 +1934,7 @@
 }
 
 @media (max-width: 820px) {
+
   .site-nav,
   .site-header__cta {
     display: none;
@@ -1384,6 +1946,7 @@
 
   .suites-grid,
   .experiences-grid,
+  .architecture-pillars,
   .gallery-grid {
     grid-template-columns: 1fr;
   }
@@ -1391,9 +1954,32 @@
   .gallery-tile--wide {
     grid-column: span 1;
   }
+
+  .golden-section-frame {
+    inset: 44px 8px 10px;
+  }
+
+  .golden-corner {
+    width: 48px;
+    height: 48px;
+  }
+
+  .golden-edge-crest {
+    width: 150px;
+    height: 20px;
+  }
+
+  .golden-edge-crest--top {
+    top: -10px;
+  }
+
+  .golden-edge-crest--bottom {
+    bottom: -10px;
+  }
 }
 
 @media (max-width: 560px) {
+
   .booking-bar,
   .booking-drawer__row-2,
   .estate-ledger,
@@ -1407,5 +1993,16 @@
 
   .suite-card__specs {
     grid-template-columns: 1fr;
+  }
+
+  .hero__motto-plaque {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .brand-lockup__title {
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
   }
 }

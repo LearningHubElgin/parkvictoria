@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
 import { CULINARY_MENUS } from '../data/hotelData';
+import { GoldenFriezeBorder, GoldenSectionFrame, RoyalFiligreeRule } from './RoyalOrnament';
 
 const MENU_KEYS = [
   { key: 'tasting', label: 'Evening Tasting' },
@@ -14,7 +15,9 @@ export default function CulinarySection({ onOpenBooking }) {
   const currentMenu = CULINARY_MENUS[activeMenuKey];
 
   return (
-    <section id="culinary" className="culinary-section">
+    <section id="culinary" className="culinary-section dark-framed-section">
+      <GoldenFriezeBorder />
+      <GoldenSectionFrame />
       <div className="container">
         <div className="culinary-grid">
           <div className="culinary-visual">
@@ -45,6 +48,8 @@ export default function CulinarySection({ onOpenBooking }) {
             <h2 className="display-heading culinary-ledger__title">
               Candlelit Dining Beneath <em>Smoked Walnut</em>
             </h2>
+
+            <RoyalFiligreeRule tone="gold" showCrown />
 
             <div className="culinary-tabs" role="tablist" aria-label="Dining menus">
               {MENU_KEYS.map((tab) => (

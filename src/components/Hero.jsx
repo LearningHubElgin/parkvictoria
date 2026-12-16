@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowRight, Film, Image as ImageIcon } from 'lucide-react';
 import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
 import { HOTEL_BRAND, SUITES_DATA } from '../data/hotelData';
+import { RoyalFiligreeRule } from './RoyalOrnament';
 
 export default function Hero({ bookingDraft, onUpdateDraft, onOpenBooking }) {
   const [playFilm, setPlayFilm] = useState(true);
@@ -54,7 +55,7 @@ export default function Hero({ bookingDraft, onUpdateDraft, onOpenBooking }) {
         <div className="hero__top-meta fade-in-up">
           <span className="eyebrow eyebrow--ivory">
             <span className="eyebrow-rule" />
-            {HOTEL_BRAND.location}
+            {HOTEL_BRAND.shortLocation}
           </span>
           <button
             type="button"
@@ -68,14 +69,18 @@ export default function Hero({ bookingDraft, onUpdateDraft, onOpenBooking }) {
         </div>
 
         <div className="hero__headline-wrap fade-in-up">
+          <div className="hero__motto-plaque">
+            <RoyalFiligreeRule tone="gold" showCrown />
+            <span>{HOTEL_BRAND.motto}</span>
+          </div>
           <h1 className="display-heading hero__title">
             A Quiet <em>Architectural</em>
             <br />
             Sanctuary in Stone.
           </h1>
           <p className="hero__subtitle">
-            Forty-two limestone suites and walled garden pavilions surrounding a private four-acre
-            courtyard in Regent Quarter. Designed for unhurried stays, nocturnal dining, and quiet
+            Forty-two limestone suites and walled garden pavilions tucked off Free School Street in
+            historic Esplanade, Kolkata. Designed for unhurried stays, nocturnal dining, and quiet
             restoration.
           </p>
         </div>

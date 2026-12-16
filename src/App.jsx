@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import PageBanner from './components/PageBanner';
 import ManifestoSection from './components/ManifestoSection';
 import SuitesSection from './components/SuitesSection';
 import CulinarySection from './components/CulinarySection';
 import ThermalSection from './components/ThermalSection';
 import ExperiencesAndGallery from './components/ExperiencesAndGallery';
+import LocationSection from './components/LocationSection';
 import Footer from './components/Footer';
 import SuiteModal from './components/SuiteModal';
 import ReservationDrawer from './components/ReservationDrawer';
-import { SUITES_DATA } from './data/hotelData';
+import { NAV_PAGES, SUITES_DATA } from './data/hotelData';
+import { GoldenFriezeBorder } from './components/RoyalOrnament';
 
 function addDays(baseDate, offset) {
   const d = new Date(baseDate);
@@ -17,8 +20,18 @@ function addDays(baseDate, offset) {
   return d.toISOString().split('T')[0];
 }
 
+function resolvePageFromPath(pathname) {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const match = NAV_PAGES.find((p) => p.path === clean);
+  return match ? match.id : 'home';
+}
+
 export default function App() {
   const today = new Date().toISOString().split('T')[0];
+
+  const [currentPage, setCurrentPage] = useState(() =>
+    resolvePageFromPath(window.location.pathname)
+  );
 
   const [bookingDraft, setBookingDraft] = useState({
     checkIn: addDays(today, 14),
@@ -30,6 +43,23 @@ export default function App() {
 
   const [inspectedSuite, setInspectedSuite] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    const handlePop = () => {
+      setCurrentPage(resolvePageFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePop);
+    return () => window.removeEventListener('popstate', handlePop);
+  }, []);
+
+  const navigateTo = (pageId) => {
+    const target = NAV_PAGES.find((p) => p.id === pageId) || NAV_PAGES[0];
+    if (window.location.pathname !== target.path) {
+      window.history.pushState({}, '', target.path);
+    }
+    setCurrentPage(target.id);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   const updateDraft = (patch) => {
     setBookingDraft((prev) => ({ ...prev, ...patch }));
@@ -46,27 +76,127 @@ export default function App() {
     setDrawerOpen(true);
   };
 
+  const renderPageContent = () => {
+    switch (currentPage) {
+      case 'architecture':
+        return (
+          <>
+            <PageBanner
+              eyebrow="01 · Heritage & Design"
+              title="Esplanade"
+              emphasis="Architecture"
+              subtitle="Hand-cut 1928 masonry, reclaimed Burmese teak, and four acres of shaded walled gardens off Free School Street."
+              onNavigateHome={() => navigateTo('home')}
+            />
+            <div className="cream-atelier-band">
+              <ManifestoSection showPillars />
+            </div>
+            <LocationSection onOpenBooking={openBooking} />
+          </>
+        );
+
+      case 'suites':
+        return (
+          <>
+            <PageBanner
+              eyebrow="02 · Private Accommodations"
+              title="Residences &"
+              emphasis="Garden Sanctuary"
+              subtitle="Forty-two quiet chambers calibrated for stillness, natural daylight, and bespoke butler service in Esplanade."
+              onNavigateHome={() => navigateTo('home')}
+            />
+            <div className="cream-atelier-band">
+              <SuitesSection
+                onInspectSuite={(suite) => setInspectedSuite(suite)}
+                onReserveSuite={(suiteId) => openBooking(suiteId)}
+              />
+            </div>
+            <LocationSection onOpenBooking={openBooking} />
+          </>
+        );
+
+      case 'culinary':
+        return (
+          <>
+            <PageBanner
+              eyebrow="03 · Gastronomie & Cellar"
+              title="L’Orangerie &"
+              emphasis="The Walnut Bar"
+              subtitle="Candlelit seasonal tastings, Bengal coastal harvests, and rare cellar pours."
+              onNavigateHome={() => navigateTo('home')}
+            />
+            <CulinarySection onOpenBooking={openBooking} />
+            <LocationSection onOpenBooking={openBooking} />
+          </>
+        );
+
+      case 'thermal':
+        return (
+          <>
+            <PageBanner
+              eyebrow="04 · Subterranean Sanctuary"
+              title="Thermal Baths &"
+              emphasis="Restoration"
+              subtitle="Carved basalt mineral pools, Himalayan cedar steam, and nocturnal private immersion."
+              onNavigateHome={() => navigateTo('home')}
+            />
+            <ThermalSection onOpenBooking={openBooking} />
+            <LocationSection onOpenBooking={openBooking} />
+          </>
+        );
+
+      case 'gallery':
+        return (
+          <>
+            <PageBanner
+              eyebrow="05 · Monograph & Calendar"
+              title="Visual"
+              emphasis="Archive"
+              subtitle="Architectural studies in limestone, candlelit dining, and seasonal estate gatherings."
+              onNavigateHome={() => navigateTo('home')}
+            />
+            <ExperiencesAndGallery onOpenConcierge={() => openBooking()} />
+            <LocationSection onOpenBooking={openBooking} />
+          </>
+        );
+
+      case 'home':
+      default:
+        return (
+          <>
+            <Hero
+              bookingDraft={bookingDraft}
+              onUpdateDraft={updateDraft}
+              onOpenBooking={openBooking}
+            />
+            <GoldenFriezeBorder />
+            <div className="cream-atelier-band">
+              <ManifestoSection />
+              <SuitesSection
+                onInspectSuite={(suite) => setInspectedSuite(suite)}
+                onReserveSuite={(suiteId) => openBooking(suiteId)}
+              />
+            </div>
+            <CulinarySection onOpenBooking={openBooking} />
+            <ThermalSection onOpenBooking={openBooking} />
+            <ExperiencesAndGallery onOpenConcierge={() => openBooking()} />
+            <LocationSection onOpenBooking={openBooking} />
+          </>
+        );
+    }
+  };
+
   return (
     <div className="park-hotel-app">
-      <Navbar onOpenBooking={() => openBooking()} />
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={navigateTo}
+        onOpenBooking={() => openBooking()}
+      />
 
-      <main>
-        <Hero
-          bookingDraft={bookingDraft}
-          onUpdateDraft={updateDraft}
-          onOpenBooking={openBooking}
-        />
-        <ManifestoSection />
-        <SuitesSection
-          onInspectSuite={(suite) => setInspectedSuite(suite)}
-          onReserveSuite={(suiteId) => openBooking(suiteId)}
-        />
-        <CulinarySection onOpenBooking={openBooking} />
-        <ThermalSection onOpenBooking={openBooking} />
-        <ExperiencesAndGallery onOpenConcierge={() => openBooking()} />
-      </main>
+      <main>{renderPageContent()}</main>
 
-      <Footer onOpenBooking={() => openBooking()} />
+      <Footer onNavigate={navigateTo} onOpenBooking={() => openBooking()} />
 
       <SuiteModal
         suite={inspectedSuite}

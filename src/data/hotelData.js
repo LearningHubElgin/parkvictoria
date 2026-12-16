@@ -1,21 +1,61 @@
 import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
 
 export const HOTEL_BRAND = {
-  name: 'The Park Hotel',
-  monogram: 'PH',
+  name: 'Hotel Park Victoria',
+  motto: 'A Home Away From Home',
+  monogram: 'PV',
   established: 'EST. 1928',
-  location: '14 St. James’s Walk, Regent Quarter',
-  city: 'London SW1A',
-  phone: '+44 20 7946 0812',
-  email: 'concierge@theparkhotel.example',
-  coordinates: '51°30′26″N · 0°08′14″W',
+  address: 'Free School St, Esplanade, Taltala, Kolkata, West Bengal 700016',
+  shortLocation: 'Free School St, Esplanade · Kolkata',
+  city: 'Kolkata, West Bengal 700016',
+  phone: '9073967226',
+  phoneHref: 'tel:+919073967226',
+  email: 'concierge@hotelparkvictoria.example',
+  coordinates: '22.55426324075086, 88.3541089406004',
+  coordinatesFormatted: '22°33′15″N · 88°21′15″E',
+  lat: 22.55426324075086,
+  lng: 88.3541089406004,
+  googleMapsEmbedUrl:
+    'https://www.google.com/maps?q=22.55426324075086,88.3541089406004&z=16&output=embed',
+  googleMapsDirectUrl:
+    'https://www.google.com/maps/search/?api=1&query=22.55426324075086,88.3541089406004',
 };
+
+export const NAV_PAGES = [
+  { id: 'home', label: 'Home', path: '/' },
+  { id: 'architecture', label: 'Architecture', path: '/architecture' },
+  { id: 'suites', label: 'Suites', path: '/suites' },
+  { id: 'culinary', label: 'Culinary', path: '/culinary' },
+  { id: 'thermal', label: 'Thermal Baths', path: '/thermal' },
+  { id: 'gallery', label: 'Gallery', path: '/gallery' },
+];
 
 export const ESTATE_FACTS = [
   { label: 'Private Residences', value: '42', detail: 'Suites & Garden Pavilions' },
-  { label: 'Walled Grounds', value: '4.2', detail: 'Acres of Restored Cedar & Cypress' },
-  { label: 'Heritage Wing', value: '1928', detail: 'Portland Limestone Architecture' },
+  { label: 'Walled Grounds', value: '4.2', detail: 'Acres in Historic Esplanade' },
+  { label: 'Heritage Wing', value: '1928', detail: 'Restored Colonial Limestone' },
   { label: 'Thermal Springs', value: '38°C', detail: 'Subterranean Basalt Mineral Pool' },
+];
+
+export const ARCHITECTURE_PILLARS = [
+  {
+    code: '01 · MASONRY',
+    title: 'Hand-Cut Limestone & Limewash',
+    description:
+      'Thick load-bearing walls finished in breathable mineral limewash naturally cool interiors against the Calcutta afternoon while preserving serene acoustic stillness.',
+  },
+  {
+    code: '02 · TIMBER',
+    title: 'Reclaimed Burmese Teak Joinery',
+    description:
+      'Original louver shutters, coffered dining ceilings, and pocket chamber doors crafted from century-seasoned Burma teak and burnished brass hardware.',
+  },
+  {
+    code: '03 · COURTYARD',
+    title: 'Esplanade Walled Sanctuary',
+    description:
+      'Minutes from Park Street and Victoria Memorial, yet tucked behind Free School Street’s quiet colonnade and shaded neem and frangipani trees.',
+  },
 ];
 
 export const SUITES_DATA = [
@@ -25,17 +65,17 @@ export const SUITES_DATA = [
     wing: 'Penthouse',
     sizeSqM: 185,
     sizeSqFt: '1,990 sq ft',
-    view: 'Uninterrupted Canopy & Courtyard Panorama',
+    view: 'Uninterrupted Esplanade Canopy & Courtyard Panorama',
     bedding: 'Custom Super-King & Private Study',
-    rate: 1950,
+    rate: 28500,
     image: TEMP_MEDIA_ASSETS.suitePenthouse,
     summary:
-      'Spanning the entire fourth-floor parapet, finished in hand-troweled limewash plaster, smoked European oak, and private limestone loggias.',
+      'Spanning the entire fourth-floor parapet, finished in hand-troweled limewash plaster, smoked teak, and private limestone loggias.',
     features: [
       'Private bronze-framed winter garden & dining salon for six',
       'Monolithic honed travertine soaking bath & steam shower',
-      '24-hour dedicated house butler and chauffeur arrival transfer',
-      'Curated vinyl & monograph library by Heywood Hill',
+      '24-hour dedicated house butler and chauffeur airport transfer',
+      'Curated Bengali & European heritage monograph library',
     ],
   },
   {
@@ -44,16 +84,16 @@ export const SUITES_DATA = [
     wing: 'Garden Wing',
     sizeSqM: 112,
     sizeSqFt: '1,205 sq ft',
-    view: 'Private Cedar & Stone Courtyard Terrace',
-    bedding: 'King Canopy in Belgian Linen',
-    rate: 1280,
+    view: 'Private Frangipani & Stone Courtyard Terrace',
+    bedding: 'King Canopy in Handloom Linen',
+    rate: 19500,
     image: TEMP_MEDIA_ASSETS.suiteGarden,
     summary:
-      'Ground-floor sanctuary opening directly through full-height cedar doors onto a secluded walled stone garden scented with rosemary and fig.',
+      'Ground-floor sanctuary opening directly through full-height cedar doors onto a secluded walled stone garden scented with jasmine and fig.',
     features: [
-      'Direct private terrace with heated limestone paving',
-      'Hand-woven wool rugs and bespoke cognac saddle-leather seating',
-      'In-room fireplace and private herbal tea pantry',
+      'Direct private terrace with cool limestone paving',
+      'Hand-knotted dhurrie rugs and bespoke saddle-leather seating',
+      'Private Darjeeling first-flush tea & botanical pantry',
       'Complimentary evening access to the Thermal Sanctuary',
     ],
   },
@@ -65,14 +105,14 @@ export const SUITES_DATA = [
     sizeSqFt: '945 sq ft',
     view: 'East Courtyard Reflecting Pool',
     bedding: 'King Platform Bed in Raw Silk',
-    rate: 890,
+    rate: 13800,
     image: TEMP_MEDIA_ASSETS.lobbyAtrium,
     summary:
-      'Proportioned with 4.2-meter ceilings, original 1928 tall casement windows, and a sculptural writing desk facing the quiet morning reflection pool.',
+      'Proportioned with 4.2-meter ceilings, tall heritage casement windows, and a sculptural writing desk facing the morning reflection pool.',
     features: [
-      'Acoustic-insulated double tall windows overlooking the colonnade',
-      'Separate dressing gallery in dark fumed oak',
-      'Aged brass fixtures and botanical apothecary amenities',
+      'Acoustic-insulated tall windows overlooking the colonnade',
+      'Separate dressing gallery in dark fumed teak',
+      'Aged brass fixtures and sandalwood-vetiver bath apothecary',
       'Morning breakfast served in-suite or at L’Orangerie',
     ],
   },
@@ -82,16 +122,16 @@ export const SUITES_DATA = [
     wing: 'Atelier Suites',
     sizeSqM: 134,
     sizeSqFt: '1,440 sq ft',
-    view: 'Dual Aspect — South Park & West Colonnade',
+    view: 'Dual Aspect — South Courtyard & Esplanade Colonnade',
     bedding: 'King + Optional Adjoining Studio',
-    rate: 1490,
+    rate: 22400,
     image: TEMP_MEDIA_ASSETS.heroFacade,
     summary:
-      'Flooded with dual-aspect golden-hour light, balancing formal entertaining space with a hushed sleeping chamber tucked behind pocket walnut doors.',
+      'Flooded with dual-aspect golden-hour light, balancing a formal drawing salon with a hushed sleeping chamber tucked behind pocket teak doors.',
     features: [
-      'Corner sitting room with curated twentieth-century works on paper',
-      'Private cellar cabinet stocked by our Head Sommelier',
-      'Double travertine vanity and heated floor slabs',
+      'Corner sitting room with curated Bengal School works on paper',
+      'Private cellar cabinet curated by our Head Sommelier',
+      'Double travertine vanity and walk-in rain chamber',
       'Priority reservation for L’Orangerie Chef’s Table',
     ],
   },
@@ -100,14 +140,14 @@ export const SUITES_DATA = [
 export const CULINARY_MENUS = {
   tasting: {
     title: 'L’Orangerie Evening Tasting',
-    subtitle: 'Seven-Course Seasonal Progression · Chef Henrik Lindqvist',
+    subtitle: 'Seven-Course Heritage & Coastal Progression · Chef Henrik Lindqvist',
     hours: 'Tuesday – Sunday · 18:30 to 22:30',
     dressCode: 'Smart Tailored Attire',
     courses: [
       {
         course: 'I',
-        name: 'Hand-Dived Orkney Scallop',
-        notes: 'Smoked roe emulsion, charred leek ash, cold-pressed rapeseed',
+        name: 'Seared Bay Scallop & Smoked Gondhoraj',
+        notes: 'Charred leek ash, cold-pressed mustard-rapeseed oil, citrus oil',
       },
       {
         course: 'II',
@@ -116,13 +156,13 @@ export const CULINARY_MENUS = {
       },
       {
         course: 'III',
-        name: 'Line-Caught Turbot on the Bone',
+        name: 'Line-Caught Bhetki on the Bone',
         notes: 'Champagne beurre blanc, sea aster, preserved Meyer lemon',
       },
       {
         course: 'IV',
-        name: 'Dry-Aged Highlands Venison Loin',
-        notes: 'Juniper smoke, pickled damson plum, parsnip cream',
+        name: 'Slow-Braised Kashmiri Lamb Saddle',
+        notes: 'Juniper smoke, black cardamom reduction, parsnip silk',
       },
     ],
   },
@@ -139,13 +179,13 @@ export const CULINARY_MENUS = {
       },
       {
         course: '02',
-        name: 'The Park Negroni',
-        notes: 'Fig-leaf infused gin, 1970s-style bitter, aged vermouth di Torino',
+        name: 'The Park Victoria Negroni',
+        notes: 'Darjeeling & fig-leaf gin, heritage bitter, vermouth di Torino',
       },
       {
         course: '03',
         name: '2009 Château d’Yquem (Glass Pour)',
-        notes: 'Saffron blossom, honeycomb, bitter Seville marmalade',
+        notes: 'Saffron blossom, wild Sundarban honeycomb, bitter orange',
       },
       {
         course: '04',
@@ -156,29 +196,29 @@ export const CULINARY_MENUS = {
   },
   conservatory: {
     title: 'The Morning Conservatory',
-    subtitle: 'Sunlit Viennoiserie, Estate Honey & Single-Origin Roasts',
+    subtitle: 'Sunlit Viennoiserie, Estate Honey & Single-Estate Darjeeling',
     hours: 'Daily · 07:00 to 11:30',
     dressCode: 'Resort & Morning Casual',
     courses: [
       {
         course: 'AM',
-        name: 'Cultured Butter Croissant & Rooftop Honeycomb',
+        name: 'Cultured Butter Croissant & Sundarban Honeycomb',
         notes: 'Laminated over 72 hours with Normandy butter and estate thyme',
       },
       {
         course: 'AM',
-        name: 'Soft-Scrambled Burford Browns',
-        notes: 'Shaved white Alba truffle, toasted sourdough brioche',
+        name: 'Soft-Scrambled Farm Eggs & Truffle',
+        notes: 'Shaved white truffle, toasted sourdough brioche',
       },
       {
         course: 'AM',
-        name: 'Poached Quince & Sheep’s Milk Yogurt',
+        name: 'Poached Orchard Pear & Hung Curd',
         notes: 'Toasted pistachio dukkah, wildflower blossom reduction',
       },
       {
         course: 'AM',
-        name: 'Kyoto Gyokuro & Hand-Poured Gesha',
-        notes: 'Prepared tableside at 70°C in handmade stoneware',
+        name: 'Castleton First-Flush Darjeeling & Hand-Poured Gesha',
+        notes: 'Prepared tableside at 80°C in handmade stoneware',
       },
     ],
   },
@@ -189,7 +229,7 @@ export const THERMAL_RITUALS = [
     code: 'R-01',
     name: 'Basalt Immersion & Contrast Circuit',
     duration: '90 Min',
-    price: 220,
+    price: 4800,
     description:
       'Guided progression through our 38°C mineral stone pool, Himalayan cedar sauna, and 10°C cold plunge slate vessel.',
   },
@@ -197,7 +237,7 @@ export const THERMAL_RITUALS = [
     code: 'R-02',
     name: 'Warm Travertine Stone Sculpt',
     duration: '75 Min',
-    price: 265,
+    price: 5900,
     description:
       'Slow myofascial release using hand-shaped warm limestone stones and cold-pressed wild vetiver oil.',
   },
@@ -205,7 +245,7 @@ export const THERMAL_RITUALS = [
     code: 'R-03',
     name: 'Private Nocturnal Bathhouse',
     duration: '120 Min',
-    price: 640,
+    price: 14500,
     description:
       'Exclusive candlelit hire of the entire subterranean sanctuary after 22:00 with herbal tisanes and chilled champagne.',
   },
@@ -214,10 +254,10 @@ export const THERMAL_RITUALS = [
 export const EXPERIENCES_LEDGER = [
   {
     tag: 'ARCHITECTURE & ART',
-    title: 'Private Curator Walk of the 1928 Wing',
+    title: 'Private Curator Walk of the 1928 Esplanade Wing',
     schedule: 'Thursdays · 17:00',
     description:
-      'Explore original Portland stone masonry, bespoke bronze hardware, and our rotating private collection with our archivist.',
+      'Explore heritage masonry, bespoke brass hardware, and our rotating private collection near Free School Street with our archivist.',
   },
   {
     tag: 'GASTRONOMY',
@@ -231,7 +271,7 @@ export const EXPERIENCES_LEDGER = [
     title: 'Dawn Walk in the Walled Gardens',
     schedule: 'Daily · 07:30',
     description:
-      'Head Gardener Clara Vance leads a quiet morning stroll through heirloom roses, espaliered pear trees, and medicinal herbs.',
+      'Head Gardener leads a quiet morning stroll through heirloom jasmine, frangipani trees, and medicinal herbs.',
   },
 ];
 
@@ -275,7 +315,7 @@ export const GALLERY_ITEMS = [
 ];
 
 export const BOOKING_ENHANCEMENTS = [
-  { id: 'chauffeur', label: 'Private Bentley Airport Arrival Transfer', price: 195 },
-  { id: 'tasting', label: 'L’Orangerie Seven-Course Tasting for Two', price: 380 },
-  { id: 'nocturnal-spa', label: 'Private Nocturnal Bathhouse Reservation', price: 640 },
+  { id: 'chauffeur', label: 'Private Chauffeur Airport Transfer (CCU)', price: 3200 },
+  { id: 'tasting', label: 'L’Orangerie Seven-Course Tasting for Two', price: 7800 },
+  { id: 'nocturnal-spa', label: 'Private Nocturnal Bathhouse Reservation', price: 14500 },
 ];

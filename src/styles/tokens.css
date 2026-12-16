@@ -1,34 +1,35 @@
 /* ==========================================================================
-   THE PARK HOTEL — ARCHITECTURAL DESIGN TOKENS
-   Strict 90-degree geometry (--radius-none: 0px) and rich editorial palette.
+   PARK VICTORIA HOTEL — ARCHITECTURAL ROYAL DESIGN TOKENS
+   Harmonized with the Park Victoria Imperial Gold & Royal Slate Crest.
+   Strict 90-degree geometry (--radius: 0px).
    ========================================================================== */
 
 :root {
   /* Core Surfaces */
-  --bg-alabaster: #f4f0e8;
-  --bg-travertine: #eae3d5;
-  --bg-limestone-card: #f8f5ef;
-  --bg-obsidian: #141210;
-  --bg-espresso: #1c1916;
-  --bg-moss: #1f2b22;
+  --bg-alabaster: #f5f1e8;
+  --bg-travertine: #ece6d8;
+  --bg-limestone-card: #f9f6ef;
+  --bg-obsidian: #13171a;
+  --bg-espresso: #1a1f23;
+  --bg-moss: #18241d;
 
   /* Ink & Typography */
-  --ink-primary: #161412;
-  --ink-secondary: #4a443c;
-  --ink-muted: #766e62;
-  --ink-ivory: #f4f0e8;
-  --ink-ivory-muted: #b5aca0;
+  --ink-primary: #13171a;
+  --ink-secondary: #43494e;
+  --ink-muted: #6d7276;
+  --ink-ivory: #f5f1e8;
+  --ink-ivory-muted: #bcc0c4;
 
-  /* Precious Metals & Heritage Accents */
-  --brass: #967547;
-  --brass-light: #b59260;
-  --brass-dark: #745831;
+  /* Imperial Heritage Gold (Matched to Crest) */
+  --brass: #b88e44;
+  --brass-light: #dfbf78;
+  --brass-dark: #8c692a;
 
-  /* Architectural Hairline Borders */
-  --border-light: rgba(22, 20, 18, 0.14);
-  --border-light-strong: rgba(22, 20, 18, 0.28);
-  --border-dark: rgba(244, 240, 232, 0.16);
-  --border-dark-strong: rgba(244, 240, 232, 0.34);
+  /* Architectural Double-Hairline Borders */
+  --border-light: rgba(19, 23, 26, 0.14);
+  --border-light-strong: rgba(140, 105, 42, 0.36);
+  --border-dark: rgba(223, 191, 120, 0.22);
+  --border-dark-strong: rgba(223, 191, 120, 0.48);
 
   /* Typography Stacks */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
