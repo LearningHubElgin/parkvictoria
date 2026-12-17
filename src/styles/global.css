@@ -17,6 +17,7 @@ html {
   font-size: 16px;
   background-color: var(--bg-alabaster);
   color: var(--ink-primary);
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
