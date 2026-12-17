@@ -115,12 +115,20 @@ export default function ExperiencesAndGallery({ onOpenConcierge }) {
               <button
                 key={item.id}
                 type="button"
-                className={`gallery-tile ${idx === 0 || idx === 3 ? 'gallery-tile--wide' : ''}`}
+                className="gallery-tile"
                 onClick={() => setLightboxIndex(idx)}
                 aria-label={`Open ${item.caption}`}
               >
-                <div className="media-frame media-frame--interactive gallery-tile__frame">
-                  <img src={item.media.src} alt={item.media.alt} loading="lazy" />
+                <div
+                  className="media-frame media-frame--interactive gallery-tile__frame"
+                  style={{ aspectRatio: item.aspect }}
+                >
+                  <img
+                    src={item.media.src}
+                    alt={item.media.alt}
+                    loading="lazy"
+                    style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                  />
                 </div>
                 <div className="gallery-tile__caption">
                   <span>{item.caption}</span>

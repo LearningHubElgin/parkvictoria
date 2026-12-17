@@ -59,6 +59,7 @@ export default function CulinarySection({ onOpenBooking }) {
                     src={HOTEL_MEDIA.diningThali.src}
                     alt={HOTEL_MEDIA.diningThali.alt}
                     loading="lazy"
+                    style={{ objectPosition: 'center 58%' }}
                   />
                 </div>
                 <figcaption className="culinary-dish-card__caption">

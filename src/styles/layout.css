@@ -803,9 +803,9 @@
       rgba(19, 23, 26, 0.62) 50%,
       rgba(19, 23, 26, 0.82) 100%),
     url('/brand/bg-damask-gold.jpg');
-  background-repeat: no-repeat, repeat-x;
-  background-position: center center, center center;
-  background-size: 100% 100%, 760px auto;
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center top;
+  background-size: 100% 100%, 640px auto;
 }
 
 .culinary-section .container,
@@ -1198,11 +1198,16 @@
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
+  align-items: start;
 }
 
 .gallery-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
   text-align: left;
   background-color: var(--bg-limestone-card);
   border: 1px solid var(--border-light-strong);
@@ -1216,12 +1221,8 @@
   border-color: var(--brass-dark);
 }
 
-.gallery-tile--wide {
-  grid-column: span 2;
-}
-
 .gallery-tile__frame {
-  aspect-ratio: 16 / 10;
+  width: 100%;
 }
 
 .gallery-tile__caption {
@@ -1597,9 +1598,9 @@
       rgba(19, 23, 26, 0.78) 52%,
       rgba(19, 23, 26, 0.92) 100%),
     url('/brand/bg-damask-gold.jpg');
-  background-repeat: no-repeat, repeat-x;
-  background-position: center center, center center;
-  background-size: 100% 100%, 720px auto;
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center top;
+  background-size: 100% 100%, 620px auto;
 }
 
 .footer-top {
