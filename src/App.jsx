@@ -11,6 +11,7 @@ import LocationSection from './components/LocationSection';
 import Footer from './components/Footer';
 import SuiteModal from './components/SuiteModal';
 import ReservationDrawer from './components/ReservationDrawer';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { NAV_PAGES, SUITES_DATA } from './data/hotelData';
 import { GoldenFriezeBorder } from './components/RoyalOrnament';
 
@@ -213,6 +214,8 @@ export default function App() {
         bookingDraft={bookingDraft}
         onUpdateDraft={updateDraft}
       />
+
+      <FloatingWhatsApp />
     </div>
   );
 }

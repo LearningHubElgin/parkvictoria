@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, X } from 'lucide-react';
-import { BOOKING_ENHANCEMENTS, HOTEL_BRAND, SUITES_DATA } from '../data/hotelData';
+import { ArrowUpRight, Check, MessageCircle, X } from 'lucide-react';
+import {
+  BOOKING_ENHANCEMENTS,
+  HOTEL_BRAND,
+  SUITES_DATA,
+  buildWhatsAppUrl,
+} from '../data/hotelData';
 
 function computeNights(checkIn, checkOut) {
   const start = new Date(checkIn);
@@ -16,9 +21,11 @@ export default function ReservationDrawer({
   onUpdateDraft,
 }) {
   const [guestName, setGuestName] = useState('');
+  const [guestPhone, setGuestPhone] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [confirmationRef, setConfirmationRef] = useState(null);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -53,11 +60,38 @@ export default function ReservationDrawer({
   const handleConfirm = (e) => {
     e.preventDefault();
     const randomCode = Math.floor(1000 + Math.random() * 9000);
-    setConfirmationRef(`PV-2026-${randomCode}`);
+    const refId = `PV-2026-${randomCode}`;
+
+    const selectedEnhancementNames = BOOKING_ENHANCEMENTS.filter((item) =>
+      bookingDraft.enhancements.includes(item.id)
+    ).map((item) => `${item.label} (+₹${item.price.toLocaleString('en-IN')})`);
+
+    const lines = [
+      `*${HOTEL_BRAND.name} — Reservation Request*`,
+      `Reference: ${refId}`,
+      `Guest Name: ${guestName.trim()}`,
+      `Phone: ${guestPhone.trim()}`,
+      guestEmail.trim() ? `Email: ${guestEmail.trim()}` : null,
+      `Residence: ${selectedSuite.name} (₹${selectedSuite.rate.toLocaleString('en-IN')}/night)`,
+      `Check-In: ${bookingDraft.checkIn}`,
+      `Check-Out: ${bookingDraft.checkOut} (${nights} ${nights === 1 ? 'night' : 'nights'})`,
+      `Guests: ${bookingDraft.guests}`,
+      selectedEnhancementNames.length
+        ? `Enhancements: ${selectedEnhancementNames.join(', ')}`
+        : null,
+      `Estimated Total: ₹${totalEstimate.toLocaleString('en-IN')}`,
+      notes.trim() ? `Preferences: ${notes.trim()}` : null,
+    ].filter(Boolean);
+
+    const url = buildWhatsAppUrl(lines.join('\n'));
+    setConfirmationRef(refId);
+    setWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleResetAndClose = () => {
     setConfirmationRef(null);
+    setWhatsappUrl('');
     onClose();
   };
 
@@ -76,10 +110,10 @@ export default function ReservationDrawer({
           <div>
             <span className="eyebrow">
               <span className="eyebrow-rule" />
-              Direct Reservation Desk
+              WhatsApp Reservation Desk
             </span>
             <h2 className="display-heading booking-drawer__title">
-              {confirmationRef ? 'Reservation Confirmed' : 'Curate Your Stay'}
+              {confirmationRef ? 'Sent to Hotel WhatsApp' : 'Curate Your Stay'}
             </h2>
           </div>
           <button
@@ -100,8 +134,9 @@ export default function ReservationDrawer({
             </div>
 
             <p className="booking-confirmed__lead">
-              Thank you, <strong>{guestName}</strong>. Your private request for{' '}
-              <strong>{selectedSuite.name}</strong> has been logged with our Head Concierge.
+              Thank you, <strong>{guestName}</strong>. Your reservation details for{' '}
+              <strong>{selectedSuite.name}</strong> are ready on WhatsApp for our reception desk (
+              <strong>+91 {HOTEL_BRAND.phone}</strong>).
             </p>
 
             <div className="booking-summary-box">
@@ -123,13 +158,27 @@ export default function ReservationDrawer({
             </div>
 
             <p className="booking-confirmed__note">
-              A formal itinerary and arrival dossier will be dispatched to{' '}
-              <strong>{guestEmail}</strong>. For immediate changes, reach +91 {HOTEL_BRAND.phone}.
+              If WhatsApp did not open automatically, click below to send your reservation message
+              directly to +91 {HOTEL_BRAND.phone}.
             </p>
+
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--brass"
+                style={{ width: '100%' }}
+              >
+                <MessageCircle size={16} strokeWidth={1.6} />
+                <span>Send on WhatsApp (+91 {HOTEL_BRAND.phone})</span>
+                <ArrowUpRight size={15} strokeWidth={1.5} />
+              </a>
+            )}
 
             <button
               type="button"
-              className="btn btn--primary"
+              className="btn btn--outline-dark"
               style={{ width: '100%' }}
               onClick={handleResetAndClose}
             >
@@ -138,22 +187,40 @@ export default function ReservationDrawer({
           </div>
         ) : (
           <form className="booking-drawer__form" onSubmit={handleConfirm}>
-            <div className="booking-drawer__section">
-              <label htmlFor="drawer-suite" className="drawer-label">
-                Selected Residence
-              </label>
-              <select
-                id="drawer-suite"
-                className="drawer-input"
-                value={bookingDraft.suiteId}
-                onChange={(e) => onUpdateDraft({ suiteId: e.target.value })}
-              >
-                {SUITES_DATA.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name} — ₹{s.rate.toLocaleString('en-IN')}/night
-                  </option>
-                ))}
-              </select>
+            <div className="booking-drawer__row-2">
+              <div>
+                <label htmlFor="drawer-suite" className="drawer-label">
+                  Selected Residence
+                </label>
+                <select
+                  id="drawer-suite"
+                  className="drawer-input"
+                  value={bookingDraft.suiteId}
+                  onChange={(e) => onUpdateDraft({ suiteId: e.target.value })}
+                >
+                  {SUITES_DATA.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name} — ₹{s.rate.toLocaleString('en-IN')}/night
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="drawer-guests" className="drawer-label">
+                  Guests
+                </label>
+                <select
+                  id="drawer-guests"
+                  className="drawer-input"
+                  value={bookingDraft.guests}
+                  onChange={(e) => onUpdateDraft({ guests: Number(e.target.value) })}
+                >
+                  <option value={1}>1 Guest</option>
+                  <option value={2}>2 Guests</option>
+                  <option value={3}>3 Guests</option>
+                  <option value={4}>4 Guests</option>
+                </select>
+              </div>
             </div>
 
             <div className="booking-drawer__row-2">
@@ -220,26 +287,40 @@ export default function ReservationDrawer({
                   id="guest-name"
                   type="text"
                   required
-                  placeholder="Eleanor Vance"
+                  placeholder="Anirban Chatterjee"
                   className="drawer-input"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                 />
               </div>
               <div>
-                <label htmlFor="guest-email" className="drawer-label">
-                  Email Address
+                <label htmlFor="guest-phone" className="drawer-label">
+                  WhatsApp / Phone
                 </label>
                 <input
-                  id="guest-email"
-                  type="email"
+                  id="guest-phone"
+                  type="tel"
                   required
-                  placeholder="eleanor@example.com"
+                  placeholder="+91 98300 00000"
                   className="drawer-input"
-                  value={guestEmail}
-                  onChange={(e) => setGuestEmail(e.target.value)}
+                  value={guestPhone}
+                  onChange={(e) => setGuestPhone(e.target.value)}
                 />
               </div>
+            </div>
+
+            <div className="booking-drawer__section">
+              <label htmlFor="guest-email" className="drawer-label">
+                Email Address (Optional)
+              </label>
+              <input
+                id="guest-email"
+                type="email"
+                placeholder="guest@example.com"
+                className="drawer-input"
+                value={guestEmail}
+                onChange={(e) => setGuestEmail(e.target.value)}
+              />
             </div>
 
             <div className="booking-drawer__section">
@@ -249,7 +330,7 @@ export default function ReservationDrawer({
               <textarea
                 id="guest-notes"
                 rows={2}
-                placeholder="Quiet courtyard wing, evening herbal tea, flight arrival time..."
+                placeholder="Quiet wing room, early check-in request, airport pickup..."
                 className="drawer-input"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -276,7 +357,8 @@ export default function ReservationDrawer({
             </div>
 
             <button type="submit" className="btn btn--brass" style={{ width: '100%' }}>
-              Confirm Private Request
+              <MessageCircle size={16} strokeWidth={1.6} />
+              <span>Book &amp; Send on WhatsApp</span>
             </button>
           </form>
         )}

@@ -11,16 +11,23 @@ export const HOTEL_BRAND = {
   city: 'Kolkata, West Bengal 700016',
   phone: '9073967226',
   phoneHref: 'tel:+919073967226',
+  whatsappNumber: '919073967226',
+  instagramUrl: 'https://www.instagram.com/',
+  facebookUrl: 'https://www.facebook.com/',
   email: 'concierge@hotelparkvictoria.example',
-  coordinates: '22.55426324075086, 88.3541089406004',
-  coordinatesFormatted: '22°33′15″N · 88°21′15″E',
-  lat: 22.55426324075086,
-  lng: 88.3541089406004,
+  coordinates: '22.55410036685753, 88.3540243775347',
+  coordinatesFormatted: '22°33′15″N · 88°21′14″E',
+  lat: 22.55410036685753,
+  lng: 88.3540243775347,
   googleMapsEmbedUrl:
-    'https://www.google.com/maps?q=22.55426324075086,88.3541089406004&z=16&output=embed',
+    'https://www.google.com/maps?q=22.55410036685753,88.3540243775347&z=16&output=embed',
   googleMapsDirectUrl:
-    'https://www.google.com/maps/search/?api=1&query=22.55426324075086,88.3541089406004',
+    'https://www.google.com/maps/search/?api=1&query=22.55410036685753,88.3540243775347',
 };
+
+export function buildWhatsAppUrl(message) {
+  return `https://wa.me/${HOTEL_BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export const NAV_PAGES = [
   { id: 'home', label: 'Home', path: '/' },

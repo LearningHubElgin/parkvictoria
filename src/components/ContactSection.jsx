@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { HOTEL_BRAND } from '../data/hotelData';
+import {
+  ArrowUpRight,
+  Check,
+  Clock,
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
+import { HOTEL_BRAND, buildWhatsAppUrl } from '../data/hotelData';
 import { RoyalFiligreeRule } from './RoyalOrnament';
 
 const INQUIRY_TYPES = [
@@ -18,15 +28,31 @@ export default function ContactSection({ onOpenBooking }) {
   const [preferredDate, setPreferredDate] = useState('');
   const [message, setMessage] = useState('');
   const [submittedRef, setSubmittedRef] = useState(null);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const code = Math.floor(1000 + Math.random() * 9000);
-    setSubmittedRef(`PV-INQ-${code}`);
+    const refId = `PV-INQ-${code}`;
+    const lines = [
+      `*${HOTEL_BRAND.name} — Concierge Inquiry*`,
+      `Reference: ${refId}`,
+      `Name: ${name.trim()}`,
+      `Contact: ${contact.trim()}`,
+      `Subject: ${inquiryType}`,
+      preferredDate ? `Preferred Date: ${preferredDate}` : null,
+      `Message: ${message.trim()}`,
+    ].filter(Boolean);
+
+    const url = buildWhatsAppUrl(lines.join('\n'));
+    setSubmittedRef(refId);
+    setWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const resetForm = () => {
     setSubmittedRef(null);
+    setWhatsappUrl('');
     setName('');
     setContact('');
     setPreferredDate('');
@@ -96,6 +122,17 @@ export default function ContactSection({ onOpenBooking }) {
             </div>
 
             <div className="contact-details__actions">
+              <a
+                href={buildWhatsAppUrl(
+                  `Hello ${HOTEL_BRAND.name}, I would like to inquire about booking a stay.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--brass"
+              >
+                <MessageCircle size={15} strokeWidth={1.6} />
+                <span>WhatsApp +91 {HOTEL_BRAND.phone}</span>
+              </a>
               <a href={HOTEL_BRAND.phoneHref} className="btn btn--primary">
                 <span>Call +91 {HOTEL_BRAND.phone}</span>
               </a>
@@ -107,6 +144,24 @@ export default function ContactSection({ onOpenBooking }) {
               >
                 <span>Get Directions</span>
                 <ArrowUpRight size={15} strokeWidth={1.5} />
+              </a>
+              <a
+                href={HOTEL_BRAND.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--outline-dark"
+              >
+                <Instagram size={15} strokeWidth={1.6} />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={HOTEL_BRAND.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--outline-dark"
+              >
+                <Facebook size={15} strokeWidth={1.6} />
+                <span>Facebook</span>
               </a>
             </div>
           </div>
@@ -132,6 +187,18 @@ export default function ContactSection({ onOpenBooking }) {
                   concierge will contact you at <strong>{contact}</strong> shortly.
                 </p>
                 <div className="contact-confirmed__btns">
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--brass"
+                    >
+                      <MessageCircle size={15} strokeWidth={1.6} />
+                      <span>Open WhatsApp</span>
+                      <ArrowUpRight size={15} strokeWidth={1.5} />
+                    </a>
+                  )}
                   <button type="button" className="btn btn--primary" onClick={resetForm}>
                     Send Another Inquiry
                   </button>
@@ -225,7 +292,8 @@ export default function ContactSection({ onOpenBooking }) {
                 </div>
 
                 <button type="submit" className="btn btn--primary" style={{ width: '100%' }}>
-                  Submit Inquiry to Front Desk
+                  <MessageCircle size={16} strokeWidth={1.6} />
+                  <span>Send Inquiry via WhatsApp</span>
                 </button>
               </form>
             )}

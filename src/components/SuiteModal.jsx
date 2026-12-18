@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle, X } from 'lucide-react';
+import { HOTEL_BRAND, buildWhatsAppUrl } from '../data/hotelData';
 
 export default function SuiteModal({ suite, onClose, onReserve }) {
   useEffect(() => {
@@ -79,17 +80,30 @@ export default function SuiteModal({ suite, onClose, onReserve }) {
               <span className="suite-modal__rate">₹{suite.rate.toLocaleString('en-IN')}</span>
               <span className="suite-modal__unit"> per night · incl. Conservatory breakfast</span>
             </div>
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() => {
-                onClose();
-                onReserve(suite.id);
-              }}
-            >
-              <span>Select Residence</span>
-              <ArrowRight size={15} strokeWidth={1.5} />
-            </button>
+            <div className="suite-modal__actions">
+              <a
+                href={buildWhatsAppUrl(
+                  `*${HOTEL_BRAND.name} — Quick Room Inquiry*\nResidence: ${suite.name} (₹${suite.rate.toLocaleString('en-IN')}/night)\nPlease share availability and booking confirmation.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--brass"
+              >
+                <MessageCircle size={15} strokeWidth={1.6} />
+                <span>WhatsApp Book</span>
+              </a>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => {
+                  onClose();
+                  onReserve(suite.id);
+                }}
+              >
+                <span>Reserve Stay</span>
+                <ArrowRight size={15} strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
         </div>
       </div>

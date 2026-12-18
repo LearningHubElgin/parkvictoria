@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Facebook, Instagram } from 'lucide-react';
 import { HOTEL_BRAND, NAV_PAGES } from '../data/hotelData';
 import BrandLogo from './BrandLogo';
 import { GoldenFriezeBorder, GoldenSectionFrame } from './RoyalOrnament';
@@ -35,9 +35,33 @@ export default function Footer({ onNavigate, onOpenBooking }) {
               A quiet sanctuary in Esplanade, Kolkata — <em>{HOTEL_BRAND.motto}</em>. Private
               residences, heritage Indian &amp; continental dining, and grand banquet salons.
             </p>
-            <button type="button" className="btn btn--brass" onClick={() => onOpenBooking()}>
-              Begin a Reservation
-            </button>
+            <div className="footer-brand-actions">
+              <button type="button" className="btn btn--brass" onClick={() => onOpenBooking()}>
+                Begin a Reservation
+              </button>
+              <div className="footer-socials">
+                <a
+                  href={HOTEL_BRAND.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="footer-social-btn"
+                >
+                  <Instagram size={16} strokeWidth={1.6} />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={HOTEL_BRAND.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="footer-social-btn"
+                >
+                  <Facebook size={16} strokeWidth={1.6} />
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="footer-col">
