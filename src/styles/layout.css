@@ -476,8 +476,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.85rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.16em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
   color: var(--ink-muted);
 }
 
@@ -564,7 +564,7 @@
   padding: 0.35rem 0.65rem;
   background-color: var(--bg-obsidian);
   color: var(--ink-ivory);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.18em;
 }
 
@@ -579,8 +579,8 @@
   background-color: rgba(20, 18, 16, 0.84);
   color: var(--ink-ivory);
   border: 1px solid var(--border-dark-strong);
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   opacity: 0;
   transition: opacity var(--duration-base);
@@ -792,6 +792,7 @@
 .culinary-section .container,
 .thermal-section .container,
 .experiences-section .container,
+.card-stack-section .container,
 .gallery-section .container,
 .site-footer .container {
   position: relative;
@@ -846,9 +847,9 @@
 }
 
 .culinary-dish-card__caption {
-  padding-top: 0.55rem;
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
+  padding-top: 0.65rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
   color: var(--brass-light);
 }
 
@@ -951,6 +952,302 @@
   padding-top: 1.75rem;
 }
 
+/* 6B. CARD STACKING SLIDER SHOWCASE (DARK OBSIDIAN + GOLD FRAME, 90° CORNERS)
+   -------------------------------------------------------------------------- */
+.card-stack-section {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--section-pad) + 1.5rem) 0 var(--section-pad);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-ivory);
+}
+
+.card-stack-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg,
+      rgba(19, 23, 26, 0.88) 0%,
+      rgba(19, 23, 26, 0.72) 50%,
+      rgba(19, 23, 26, 0.9) 100%),
+    url('/brand/bg-damask-gold.jpg');
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center top;
+  background-size: 100% 100%, 640px auto;
+}
+
+.card-stack-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+  align-items: center;
+}
+
+.card-stack-copy__heading {
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  line-height: 1.06;
+  margin: 1rem 0 1.35rem;
+  color: var(--ink-ivory);
+}
+
+.card-stack-copy__heading em {
+  color: var(--brass-light);
+}
+
+.card-stack-meta {
+  margin-top: 1.35rem;
+  padding: 1.35rem 1.5rem;
+  background-color: rgba(19, 23, 26, 0.78);
+  border: 1px solid var(--border-dark);
+  border-left: 2px solid var(--brass);
+}
+
+.card-stack-meta__tag {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 0.45rem;
+}
+
+.card-stack-meta__title {
+  font-size: 1.5rem;
+  color: var(--ink-ivory);
+  margin-bottom: 0.55rem;
+}
+
+.card-stack-meta__desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-ivory-muted);
+}
+
+.card-stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.card-stack-arrows {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.card-stack-arrow-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-dark-strong);
+  background-color: rgba(19, 23, 26, 0.85);
+  color: var(--brass-light);
+  transition:
+    background-color var(--duration-base),
+    border-color var(--duration-base),
+    color var(--duration-base);
+}
+
+.card-stack-arrow-btn:hover {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--ink-primary);
+}
+
+.card-stack-stage-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.card-stack-deck {
+  position: relative;
+  width: calc(100% - 76px);
+  aspect-ratio: 4 / 3;
+  margin-right: 76px;
+}
+
+.card-stack-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.65rem;
+  background-color: #181c20;
+  border: 1px solid rgba(223, 191, 120, 0.55);
+  outline: 1px solid rgba(223, 191, 120, 0.22);
+  outline-offset: -5px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+  transform-origin: right center;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease,
+    filter 0.48s ease,
+    border-color var(--duration-base);
+  cursor: pointer;
+}
+
+.card-stack-item--front {
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 5;
+  opacity: 1;
+  filter: brightness(1);
+  border-color: var(--brass-light);
+}
+
+.card-stack-item--pos-1 {
+  transform: translate3d(22px, 0, 0) scale(0.92);
+  z-index: 4;
+  opacity: 1;
+  filter: brightness(0.76);
+}
+
+.card-stack-item--pos-2 {
+  transform: translate3d(42px, 0, 0) scale(0.84);
+  z-index: 3;
+  opacity: 0.94;
+  filter: brightness(0.58);
+}
+
+.card-stack-item--pos-3 {
+  transform: translate3d(60px, 0, 0) scale(0.76);
+  z-index: 2;
+  opacity: 0.78;
+  filter: brightness(0.45);
+}
+
+.card-stack-item--exit {
+  transform: translate3d(-40px, 0, 0) scale(0.96);
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.card-stack-item--hidden {
+  transform: translate3d(68px, 0, 0) scale(0.72);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-stack-item__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0e1114;
+}
+
+.card-stack-item__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-stack-item__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(180deg, rgba(19, 23, 26, 0) 0%, rgba(19, 23, 26, 0.88) 100%);
+  color: var(--ink-ivory);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.card-stack-item--front .card-stack-item__overlay {
+  opacity: 1;
+}
+
+.card-stack-item__num {
+  padding: 0.25rem 0.55rem;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--border-dark-strong);
+  color: var(--brass-light);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+}
+
+.card-stack-item__label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ivory);
+}
+
+.card-stack-progress {
+  margin-top: 1.5rem;
+}
+
+.card-stack-progress__track {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(247, 243, 234, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-stack-progress__fill {
+  height: 100%;
+  background-color: var(--brass-light);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-stack-progress__steps {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.card-stack-step {
+  height: 4px;
+  background-color: rgba(247, 243, 234, 0.14);
+  transition: background-color var(--duration-base);
+}
+
+.card-stack-step.is-active,
+.card-stack-step:hover {
+  background-color: var(--brass-light);
+}
+
+@media (max-width: 820px) {
+  .card-stack-deck {
+    width: calc(100% - 42px);
+    margin-right: 42px;
+  }
+
+  .card-stack-item--pos-1 {
+    transform: translate3d(14px, 0, 0) scale(0.95);
+  }
+
+  .card-stack-item--pos-2 {
+    transform: translate3d(27px, 0, 0) scale(0.9);
+  }
+
+  .card-stack-item--pos-3 {
+    transform: translate3d(39px, 0, 0) scale(0.85);
+  }
+
+  .card-stack-item--hidden {
+    transform: translate3d(42px, 0, 0) scale(0.82);
+  }
+}
+
 /* 7. SECTION 04: THERMAL BATHS (DEEP FOREST EMERALD + BOTANICAL DAMASK + GOLD FRAME)
    -------------------------------------------------------------------------- */
 .thermal-section {
@@ -1050,8 +1347,8 @@
   background-color: rgba(20, 18, 16, 0.45);
   border: 1px solid var(--border-dark);
   border-top: none;
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
   color: var(--ink-ivory-muted);
 }
 
@@ -1147,8 +1444,8 @@
   gap: 0.75rem;
   flex-wrap: wrap;
   padding-top: 0.75rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.16em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.13em;
   color: var(--brass-light);
 }
 
@@ -1209,17 +1506,20 @@
 .gallery-tile__caption {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 1rem;
-  padding-top: 0.75rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  padding-top: 0.85rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
   color: var(--ink-secondary);
 }
 
 .gallery-tile__cat {
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: var(--brass-dark);
+  flex-shrink: 0;
 }
 
 /* 9. LIGHTBOX, SUITE MODAL & RESERVATION DRAWER
@@ -1261,8 +1561,8 @@
 }
 
 .lightbox__counter {
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--brass-light);
 }
@@ -1955,8 +2255,8 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding-top: 0.75rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
   color: var(--ink-ivory-muted);
 }
 
@@ -2262,6 +2562,7 @@
   .thermal-grid,
   .contact-grid,
   .location-grid,
+  .card-stack-grid,
   .suite-modal {
     grid-template-columns: minmax(0, 1fr);
   }

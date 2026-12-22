@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import PageBanner from './components/PageBanner';
 import ManifestoSection from './components/ManifestoSection';
 import SuitesSection from './components/SuitesSection';
+import CardStackSlider from './components/CardStackSlider';
 import CulinarySection from './components/CulinarySection';
 import ExperiencesAndGallery from './components/ExperiencesAndGallery';
 import ContactSection from './components/ContactSection';
@@ -177,6 +178,13 @@ export default function App() {
             <GoldenFriezeBorder />
             <div className="cream-atelier-band">
               <ManifestoSection />
+            </div>
+            <CardStackSlider
+              onReserve={() => openBooking()}
+              onViewGallery={() => navigateTo('gallery')}
+            />
+            <GoldenFriezeBorder />
+            <div className="cream-atelier-band">
               <SuitesSection
                 onInspectSuite={(suite) => setInspectedSuite(suite)}
                 onReserveSuite={(suiteId) => openBooking(suiteId)}
