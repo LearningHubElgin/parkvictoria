@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Check, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle, Phone, X } from 'lucide-react';
 import {
   BOOKING_ENHANCEMENTS,
   HOTEL_BRAND,
@@ -175,6 +175,15 @@ export default function ReservationDrawer({
                 <ArrowUpRight size={15} strokeWidth={1.5} />
               </a>
             )}
+
+            <a
+              href={HOTEL_BRAND.phoneHref}
+              className="btn btn--outline-dark"
+              style={{ width: '100%' }}
+            >
+              <Phone size={15} strokeWidth={1.6} />
+              <span>Book via Call (+91 {HOTEL_BRAND.phone})</span>
+            </a>
 
             <button
               type="button"
@@ -360,6 +369,15 @@ export default function ReservationDrawer({
               <MessageCircle size={16} strokeWidth={1.6} />
               <span>Book &amp; Send on WhatsApp</span>
             </button>
+
+            <a
+              href={HOTEL_BRAND.phoneHref}
+              className="btn btn--outline-dark"
+              style={{ width: '100%' }}
+            >
+              <Phone size={15} strokeWidth={1.6} />
+              <span>Book via Call (+91 {HOTEL_BRAND.phone})</span>
+            </a>
           </form>
         )}
       </aside>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, Check, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle, Phone, X } from 'lucide-react';
 import { HOTEL_BRAND, buildWhatsAppUrl } from '../data/hotelData';
 
 export default function SuiteModal({ suite, onClose, onReserve }) {
@@ -81,6 +81,14 @@ export default function SuiteModal({ suite, onClose, onReserve }) {
               <span className="suite-modal__unit"> per night · incl. Conservatory breakfast</span>
             </div>
             <div className="suite-modal__actions">
+              <a
+                href={HOTEL_BRAND.phoneHref}
+                className="btn btn--outline-dark"
+                aria-label={`Book ${suite.name} via Call (+91 ${HOTEL_BRAND.phone})`}
+              >
+                <Phone size={15} strokeWidth={1.6} />
+                <span>Book via Call</span>
+              </a>
               <a
                 href={buildWhatsAppUrl(
                   `*${HOTEL_BRAND.name} — Quick Room Inquiry*\nResidence: ${suite.name} (₹${suite.rate.toLocaleString('en-IN')}/night)\nPlease share availability and booking confirmation.`

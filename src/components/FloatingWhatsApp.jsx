@@ -1,5 +1,5 @@
 import React from 'react';
-import { Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { Facebook, Instagram, MessageCircle, Phone } from 'lucide-react';
 import { HOTEL_BRAND, buildWhatsAppUrl } from '../data/hotelData';
 
 export default function FloatingWhatsApp() {
@@ -8,7 +8,7 @@ export default function FloatingWhatsApp() {
   );
 
   return (
-    <div className="floating-dock" aria-label="Direct Messaging & Social Channels">
+    <div className="floating-dock" aria-label="Direct Call, Messaging & Social Channels">
       <div className="floating-dock__socials">
         <a
           href={HOTEL_BRAND.instagramUrl}
@@ -31,6 +31,21 @@ export default function FloatingWhatsApp() {
           <Facebook size={16} strokeWidth={1.6} />
         </a>
       </div>
+
+      <a
+        href={HOTEL_BRAND.phoneHref}
+        aria-label={`Book via Call with ${HOTEL_BRAND.name} (+91 ${HOTEL_BRAND.phone})`}
+        title={`Book via Call: +91 ${HOTEL_BRAND.phone}`}
+        className="floating-wa floating-call"
+      >
+        <span className="floating-wa__icon-box" aria-hidden="true">
+          <Phone size={16} strokeWidth={1.6} />
+        </span>
+        <span className="floating-wa__text">
+          <span className="floating-wa__label">Book Via</span>
+          <span className="floating-wa__sub">Call Desk</span>
+        </span>
+      </a>
 
       <a
         href={defaultHref}

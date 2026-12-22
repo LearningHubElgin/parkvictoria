@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import { HOTEL_BRAND, NAV_PAGES } from '../data/hotelData';
 import BrandLogo from './BrandLogo';
 
@@ -51,6 +51,15 @@ export default function Navbar({ currentPage, onNavigate, onOpenBooking }) {
           </nav>
 
           <div className="site-header__actions">
+            <a
+              href={HOTEL_BRAND.phoneHref}
+              className={`btn ${scrolled ? 'btn--outline-dark' : 'btn--outline-ivory'} site-header__cta site-header__call`}
+              aria-label={`Book via Call +91 ${HOTEL_BRAND.phone}`}
+            >
+              <Phone size={14} strokeWidth={1.6} />
+              <span>Book via Call</span>
+            </a>
+
             <button
               type="button"
               className={`btn ${scrolled ? 'btn--primary' : 'btn--outline-ivory'} site-header__cta`}
@@ -80,9 +89,8 @@ export default function Navbar({ currentPage, onNavigate, onOpenBooking }) {
                 key={item.id}
                 href={item.path}
                 aria-current={currentPage === item.id ? 'page' : undefined}
-                className={`mobile-drawer__link ${
-                  currentPage === item.id ? 'mobile-drawer__link--active' : ''
-                }`}
+                className={`mobile-drawer__link ${currentPage === item.id ? 'mobile-drawer__link--active' : ''
+                  }`}
                 onClick={(e) => handleNav(e, item.id)}
               >
                 <span className="mobile-drawer__index">0{idx + 1}</span>
@@ -107,6 +115,15 @@ export default function Navbar({ currentPage, onNavigate, onOpenBooking }) {
             >
               Reserve a Stay
             </button>
+            <a
+              href={HOTEL_BRAND.phoneHref}
+              className="btn btn--outline-ivory"
+              style={{ width: '100%', marginTop: '0.65rem' }}
+              onClick={() => setMobileOpen(false)}
+            >
+              <Phone size={15} strokeWidth={1.6} />
+              <span>Book via Call (+91 {HOTEL_BRAND.phone})</span>
+            </a>
           </div>
         </div>
       )}
