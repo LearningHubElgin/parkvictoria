@@ -1,25 +1,10 @@
-import React, { useRef, useState } from 'react';
-import { ArrowRight, Film, Image as ImageIcon } from 'lucide-react';
-import { TEMP_MEDIA_ASSETS } from '../config/tempMedia';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { HOTEL_MEDIA } from '../config/hotelMedia';
 import { HOTEL_BRAND, SUITES_DATA } from '../data/hotelData';
 import { RoyalFiligreeRule } from './RoyalOrnament';
 
 export default function Hero({ bookingDraft, onUpdateDraft, onOpenBooking }) {
-  const [playFilm, setPlayFilm] = useState(true);
-  const videoRef = useRef(null);
-
-  const toggleMediaMode = () => {
-    const next = !playFilm;
-    setPlayFilm(next);
-    if (videoRef.current) {
-      if (next) {
-        videoRef.current.play().catch(() => {});
-      } else {
-        videoRef.current.pause();
-      }
-    }
-  };
-
   const handleCheckAvailability = (e) => {
     e.preventDefault();
     onOpenBooking(bookingDraft.suiteId);
@@ -28,26 +13,17 @@ export default function Hero({ bookingDraft, onUpdateDraft, onOpenBooking }) {
   return (
     <section id="top" className="hero">
       <div className="hero__backdrop">
-        {playFilm ? (
-          <video
-            ref={videoRef}
-            className="hero__media"
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={TEMP_MEDIA_ASSETS.heroFilm.poster}
-            aria-label={TEMP_MEDIA_ASSETS.heroFilm.alt}
-          >
-            <source src={TEMP_MEDIA_ASSETS.heroFilm.src} type="video/webm" />
-          </video>
-        ) : (
-          <img
-            src={TEMP_MEDIA_ASSETS.heroFacade.src}
-            alt={TEMP_MEDIA_ASSETS.heroFacade.alt}
-            className="hero__media"
-          />
-        )}
+        <video
+          className="hero__media"
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster={HOTEL_MEDIA.heroFilm.poster}
+          aria-label={HOTEL_MEDIA.heroFilm.alt}
+        >
+          <source src={HOTEL_MEDIA.heroFilm.src} type="video/webm" />
+        </video>
         <div className="hero__scrim" aria-hidden="true" />
       </div>
 
@@ -57,15 +33,6 @@ export default function Hero({ bookingDraft, onUpdateDraft, onOpenBooking }) {
             <span className="eyebrow-rule" />
             {HOTEL_BRAND.shortLocation}
           </span>
-          <button
-            type="button"
-            className="hero__media-toggle"
-            onClick={toggleMediaMode}
-            title="Switch between architectural ambient film and still photography"
-          >
-            {playFilm ? <ImageIcon size={14} strokeWidth={1.5} /> : <Film size={14} strokeWidth={1.5} />}
-            <span>{playFilm ? 'View Still' : 'Play Film'}</span>
-          </button>
         </div>
 
         <div className="hero__headline-wrap fade-in-up">
